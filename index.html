@@ -1,0 +1,3545 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문구 공방 — 글쓰기 표현·글귀 생성기</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --bg-subtle: #efe9de;
+      --surface: #fcfaf5;
+      --surface-hover: #f8f4ec;
+      --ink: #221f1b;
+      --ink-secondary: #5c544b;
+      --ink-muted: #847a6e;
+      --border: #e3dbce;
+      --border-strong: #cfc4b3;
+      --accent: #9a392d;
+      --accent-hover: #812e24;
+      --accent-soft: #f4e6e3;
+      --sage: #4d5d4e;
+      --sage-soft: #e6ebe6;
+      --indigo: #364968;
+      --indigo-soft: #e6ebf2;
+      --shadow-sm: 0 2px 8px rgba(34, 31, 27, 0.04);
+      --shadow-md: 0 10px 30px rgba(34, 31, 27, 0.08);
+      --shadow-lg: 0 20px 60px rgba(34, 31, 27, 0.16);
+      --font-serif: "AppleMyungjo", "Batang", "Nanum Myeongjo", "Noto Serif KR", Georgia, "Times New Roman", serif;
+      --font-hanja: "AppleMyungjo", "Batang", "Nanum Myeongjo", "PingFang TC", "Hiragino Mincho ProN", Georgia, serif;
+      --font-sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #131315;
+      --bg-subtle: #1a1a1e;
+      --surface: #1e1e22;
+      --surface-hover: #25252a;
+      --ink: #ece6db;
+      --ink-secondary: #b6aea2;
+      --ink-muted: #827b71;
+      --border: #2f2d2b;
+      --border-strong: #43403c;
+      --accent: #cf6e5e;
+      --accent-hover: #df8272;
+      --accent-soft: #31211e;
+      --sage: #8da48e;
+      --sage-soft: #212a22;
+      --indigo: #8ba6d1;
+      --indigo-soft: #1f2733;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(154, 57, 45, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(34, 31, 27, 0.025) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(rgba(236, 230, 219, 0.025) 1px, transparent 0),
+        radial-gradient(rgba(207, 110, 94, 0.025) 1px, transparent 0);
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-seal {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fcfaf5;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-hanja);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: inset 0 0 0 2px rgba(252, 250, 245, 0.25), var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 3.2vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    /* Views */
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      animation: panelFade 0.28s ease;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro-note {
+      margin: 0 0 22px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Language Mode Bar */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      border-color: var(--accent);
+      color: var(--ink);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+    }
+
+    .mode-btn .mode-glyph {
+      font-family: var(--font-hanja);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .mode-btn .mode-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Control Card */
+    .control-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+    }
+
+    .control-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .control-label span.hint {
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 12px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+      font-weight: 500;
+    }
+
+    .chip.tone.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fcfaf5;
+    }
+
+    .chip.suggestion {
+      padding: 4px 11px;
+      font-size: 12.5px;
+      background: transparent;
+      border-style: dashed;
+    }
+
+    .chip.suggestion:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .control-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .control-grid-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      width: 100%;
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .keyword-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--ink);
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .textarea-input {
+      resize: vertical;
+      min-height: 82px;
+      font-family: var(--font-serif);
+      line-height: 1.7;
+    }
+
+    .clear-input-btn {
+      padding: 0 12px;
+      height: 41px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 13px;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .clear-input-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .generate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fcfaf5;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 14px rgba(154, 57, 45, 0.24);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .secondary-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--ink-muted);
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .ghost-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .ghost-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .ghost-btn.danger:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .shortcut-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Results Header */
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .results-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .results-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-weight: 400;
+    }
+
+    .results-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Phrase Card */
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phrase-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: phraseEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .phrase-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .phrase-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 22px;
+      bottom: 22px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--border-strong);
+      transition: background-color var(--transition);
+    }
+
+    .phrase-card[data-lang="hanja"]::before {
+      background: var(--accent);
+      opacity: 0.65;
+    }
+
+    .phrase-card[data-lang="en"]::before {
+      background: var(--indigo);
+      opacity: 0.72;
+    }
+
+    .phrase-card:hover::before,
+    .phrase-card.is-saved::before {
+      background: var(--accent);
+      opacity: 1;
+    }
+
+    @keyframes phraseEnter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .phrase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .tag.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .tag.sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-weight: 500;
+    }
+
+    .tag.indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 500;
+    }
+
+    .phrase-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(16.5px, 2.3vw, 19px);
+      line-height: 1.85;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    .phrase-text.hanja-main {
+      font-family: var(--font-hanja);
+      font-size: clamp(24px, 4vw, 31px);
+      letter-spacing: 0.14em;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .phrase-reading {
+      margin: 6px 0 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .phrase-meaning {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .phrase-usage {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border-left: 2px solid var(--border-strong);
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      font-family: var(--font-serif);
+      word-break: keep-all;
+    }
+
+    .phrase-text.en-main {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(17.5px, 2.4vw, 21px);
+      line-height: 1.62;
+      letter-spacing: -0.005em;
+      word-break: normal;
+      color: var(--ink);
+    }
+
+    .phrase-translation {
+      margin: 10px 0 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.72;
+      word-break: keep-all;
+    }
+
+    .phrase-author {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-family: var(--font-serif);
+    }
+
+    .phrase-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .phrase-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .phrase-date {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Archive View */
+    .archive-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .archive-top-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .archive-search {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .archive-export-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .custom-drawer {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .custom-drawer.open {
+      display: block;
+      animation: panelFade 0.24s ease;
+    }
+
+    .custom-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .custom-extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .custom-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--ink-muted);
+    }
+
+    .empty-state p {
+      margin: 8px 0 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+    }
+
+    /* Card Maker Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 11, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: panelFade 0.2s ease;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .card-studio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .canvas-preview-wrap {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #quoteCanvas {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      display: block;
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .theme-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .swatch-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .theme-swatch.active .swatch-box {
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .theme-swatch.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .modal-footer-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toast {
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Icons */
+    .ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .ico-lg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .ico-fill {
+      fill: currentColor;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 18px 14px 56px;
+      }
+      .control-card {
+        padding: 18px;
+      }
+      .mode-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .control-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .custom-form-grid,
+      .custom-extra-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-studio {
+        grid-template-columns: 1fr;
+      }
+      .phrase-card {
+        padding: 18px 18px 14px;
+      }
+      .site-header {
+        margin-bottom: 20px;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">文</div>
+        <div>
+          <h1 class="brand-title">문구 공방</h1>
+          <p class="brand-sub">한국어 · 한자 · 영어 글귀 생성기</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <nav class="nav-tabs" aria-label="화면 전환">
+          <button type="button" class="nav-tab active" data-tab="generator" aria-pressed="true">문구 생성</button>
+          <button type="button" class="nav-tab" data-tab="archive" aria-pressed="false">
+            보관함 <span class="badge-count" id="archiveCountBadge">0</span>
+          </button>
+        </nav>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="다크 모드 전환" title="화면 테마 전환">
+          <svg class="ico ico-lg" id="themeIcon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Generator View -->
+      <section class="view-panel active" id="view-generator" aria-label="문구 생성기">
+        <p class="intro-note">한국어의 여운, 한자의 깊은 뜻, 영어의 담백한 결 가운데 오늘의 문장을 골라 보세요.</p>
+
+        <div class="control-card">
+          <!-- Language Mode Selector -->
+          <div class="mode-switcher" id="modeSwitcher" role="group" aria-label="언어 모드 선택">
+            <button type="button" class="mode-btn active" data-mode="ko">
+              <span class="mode-glyph">가</span>
+              <span class="mode-label">한국어 문구</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="hanja">
+              <span class="mode-glyph">漢</span>
+              <span class="mode-label">한자·사자성어</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="en">
+              <span class="mode-glyph">Aa</span>
+              <span class="mode-label">영어 문구</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="mixed">
+              <span class="mode-glyph">混</span>
+              <span class="mode-label">전체 섞어 뽑기</span>
+            </button>
+          </div>
+
+          <!-- Korean controls -->
+          <div id="koControls">
+            <div class="control-group">
+              <div class="control-label"><span>용도 · 카테고리</span></div>
+              <div class="chip-row" id="categoryChips" role="group" aria-label="카테고리 선택"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>어조 · 분위기</span></div>
+              <div class="chip-row" id="toneChips" role="group" aria-label="어조 선택"></div>
+            </div>
+          </div>
+
+          <!-- Hanja controls -->
+          <div id="hanjaControls" class="hidden">
+            <div class="control-group">
+              <div class="control-label">
+                <span>주제 · 정서</span>
+                <span class="hint">원문 · 독음 · 뜻풀이 · 활용 예문을 함께 보여 줍니다</span>
+              </div>
+              <div class="chip-row" id="hanjaThemeChips" role="group" aria-label="한자 주제 선택"></div>
+            </div>
+          </div>
+
+          <!-- English controls -->
+          <div id="enControls" class="hidden">
+            <div class="control-group">
+              <div class="control-label">
+                <span>어조 · 용도</span>
+                <span class="hint">원문 · 자연스러운 한국어 해석 · 상황 태그</span>
+              </div>
+              <div class="chip-row" id="enCategoryChips" role="group" aria-label="영어 카테고리 선택"></div>
+            </div>
+          </div>
+
+          <!-- Mixed hint -->
+          <div id="mixedControls" class="hidden">
+            <div class="control-group">
+              <div class="control-label">
+                <span>전체 섞어 뽑기</span>
+                <span class="hint">한국어 · 한자 · 영어 문구를 골고루 섞어 제안합니다</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-grid-2" id="lengthBatchGrid">
+            <div id="lengthGroup">
+              <div class="control-label"><span>길이 선택</span></div>
+              <div class="segmented" role="group" aria-label="길이 선택">
+                <button type="button" class="seg-btn active" data-length="short">한 줄 (짧게)</button>
+                <button type="button" class="seg-btn" data-length="medium">두세 문장 (중간)</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="control-label"><span>배치 생성</span></div>
+              <div class="segmented" role="group" aria-label="생성 개수">
+                <button type="button" class="seg-btn" data-count="1">1개</button>
+                <button type="button" class="seg-btn active" data-count="3">3개</button>
+                <button type="button" class="seg-btn" data-count="5">5개</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span id="keywordLabel">선택 키워드 조합</span>
+              <span class="hint" id="keywordHint">입력한 낱말에 맞춰 조사를 자연스럽게 잇습니다</span>
+            </div>
+            <div class="keyword-wrap">
+              <input
+                type="text"
+                class="text-input"
+                id="keywordInput"
+                maxlength="24"
+                placeholder="예: 비, 기억, 새벽, 약속, 창가 (비워두면 자유 생성)"
+                aria-label="키워드 입력"
+              >
+              <button type="button" class="clear-input-btn" id="clearKeywordBtn">지우기</button>
+            </div>
+            <div class="chip-row" id="suggestionChips" aria-label="추천 키워드"></div>
+          </div>
+
+          <div class="generate-bar">
+            <span class="shortcut-hint">Enter 키로도 새 문구를 뽑을 수 있습니다</span>
+            <button type="button" class="primary-btn" id="generateBtn">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+              문구 뽑기
+            </button>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <h2 class="results-title">
+            빚어진 문장
+            <span class="results-meta" id="resultsMeta"></span>
+          </h2>
+          <div class="results-actions">
+            <button type="button" class="secondary-btn" id="openCustomFromGenBtn">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              내 문구 추가
+            </button>
+            <button type="button" class="secondary-btn" id="copyAllBtn">
+              <svg class="ico" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              전체 복사
+            </button>
+          </div>
+        </div>
+
+        <div class="phrase-list" id="resultsList" aria-live="polite"></div>
+      </section>
+
+      <!-- Archive View -->
+      <section class="view-panel" id="view-archive" aria-label="문구 보관함">
+        <div class="archive-toolbar">
+          <div class="archive-top-row">
+            <input
+              type="search"
+              class="text-input archive-search"
+              id="archiveSearchInput"
+              placeholder="원문, 독음, 해석, 키워드, 출처로 검색..."
+              aria-label="보관함 검색"
+            >
+            <button type="button" class="primary-btn" id="toggleCustomFormBtn" style="padding: 9px 18px; font-size: 13.5px;">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              내 문구 직접 추가
+            </button>
+            <div class="archive-export-group">
+              <button type="button" class="secondary-btn" id="exportTxtBtn">TXT 저장</button>
+              <button type="button" class="secondary-btn" id="exportJsonBtn">JSON 저장</button>
+            </div>
+          </div>
+
+          <div class="chip-row" id="archiveFilterChips" role="group" aria-label="보관함 필터"></div>
+
+          <form class="custom-drawer" id="customPhraseForm">
+            <div class="control-label" style="margin-bottom: 6px;">
+              <span>내 문구 직접 추가</span>
+              <span class="hint">브라우저 저장소(localStorage)에 안전하게 보관됩니다</span>
+            </div>
+            <textarea
+              class="textarea-input"
+              id="customTextInput"
+              placeholder="마음에 담긴 문장이나 한자·영어 원문을 적어 주세요."
+              required
+            ></textarea>
+            <div class="custom-form-grid">
+              <select class="select-input" id="customLangSelect" aria-label="언어">
+                <option value="ko">한국어 문구</option>
+                <option value="hanja">한자·사자성어</option>
+                <option value="en">영어 문구</option>
+              </select>
+              <select class="select-input" id="customCategorySelect" aria-label="카테고리"></select>
+              <input type="text" class="text-input" id="customAuthorInput" placeholder="출처 또는 메모 (선택)">
+            </div>
+            <div class="custom-extra-grid hidden" id="customExtraFields">
+              <input type="text" class="text-input" id="customSubInput" placeholder="한글 독음 또는 한국어 해석">
+              <input type="text" class="text-input" id="customDetailInput" placeholder="뜻풀이 또는 활용 예문 (선택)">
+            </div>
+            <div class="custom-form-actions">
+              <button type="button" class="secondary-btn" id="cancelCustomBtn">닫기</button>
+              <button type="submit" class="primary-btn" style="padding: 9px 20px; font-size: 13.5px;">보관함에 담기</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="phrase-list" id="archiveList"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>문구 공방 · 모든 기록은 브라우저에만 저장됩니다</span>
+      <span>외부 의존성 없는 단일 파일 웹 앱</span>
+    </footer>
+  </div>
+
+  <!-- Quote Card Modal -->
+  <div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="cardModalTitle">감성 문구 카드 만들기</h2>
+        <button type="button" class="icon-btn" id="closeCardModalBtn" aria-label="닫기">
+          <svg class="ico ico-lg" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="card-studio">
+        <div class="canvas-preview-wrap">
+          <canvas id="quoteCanvas" width="1080" height="1080" aria-label="문구 카드 미리보기"></canvas>
+        </div>
+
+        <div class="studio-controls">
+          <div>
+            <div class="control-label"><span>종이 · 색감 테마</span></div>
+            <div class="theme-grid" id="cardThemeGrid"></div>
+          </div>
+
+          <div>
+            <div class="control-label"><span>글꼴 결</span></div>
+            <div class="segmented" role="group" aria-label="글꼴 선택">
+              <button type="button" class="seg-btn active" data-card-font="serif">명조체</button>
+              <button type="button" class="seg-btn" data-card-font="sans">고딕체</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-label"><span>문장 정렬</span></div>
+            <div class="segmented" role="group" aria-label="정렬 선택">
+              <button type="button" class="seg-btn" data-card-align="left">왼쪽</button>
+              <button type="button" class="seg-btn active" data-card-align="center">가운데</button>
+              <button type="button" class="seg-btn" data-card-align="right">오른쪽</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-label"><span>작성자 / 출처 (선택)</span></div>
+            <input
+              type="text"
+              class="text-input"
+              id="cardAuthorInput"
+              maxlength="40"
+              placeholder="예: 나의 기록장, 12월의 메모"
+            >
+          </div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="primary-btn" id="downloadCardBtn" style="flex: 1;">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              PNG 저장하기
+            </button>
+            <button type="button" class="secondary-btn" id="cancelCardBtn">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------
+         Constants & Configuration
+      ------------------------------ */
+      const STORAGE_KEY = "mungu_gongbang_archive_v2";
+      const THEME_KEY = "mungu_gongbang_theme_v1";
+
+      const CATEGORIES = [
+        { id: "essay", label: "감성·에세이" },
+        { id: "novel", label: "소설 묘사" },
+        { id: "opening", label: "도입부 첫 문장" },
+        { id: "ending", label: "여운 있는 결말" },
+        { id: "caption", label: "짧은 다짐·캡션" },
+        { id: "sageuk", label: "조선풍·사극체" }
+      ];
+
+      const TONES = [
+        { id: "all", label: "전체 결" },
+        { id: "calm", label: "담담한" },
+        { id: "poetic", label: "시적인" },
+        { id: "warm", label: "따뜻한" },
+        { id: "cool", label: "서늘한·날카로운" },
+        { id: "classic", label: "고전풍" }
+      ];
+
+      const HANJA_THEMES = [
+        { id: "all", label: "전체" },
+        { id: "comfort", label: "위로" },
+        { id: "bond", label: "인연" },
+        { id: "will", label: "의지" },
+        { id: "solitude", label: "고독" },
+        { id: "joseon", label: "조선풍" },
+        { id: "narrative", label: "서사" }
+      ];
+
+      const EN_CATEGORIES = [
+        { id: "all", label: "전체" },
+        { id: "essay", label: "감성·에세이" },
+        { id: "novel", label: "도입부·소설" },
+        { id: "caption", label: "짧은 캡션·다짐" },
+        { id: "lingering", label: "여운" }
+      ];
+
+      const SUGGESTED_KEYWORDS_KO = [
+        "비", "기억", "새벽", "약속", "계절", "창가", "침묵", "편지", "달빛", "이름", "바람", "온기"
+      ];
+      const SUGGESTED_KEYWORDS_HANJA = [
+        "마음", "달", "세월", "인연", "바람", "뜻", "꽃", "벗", "밤"
+      ];
+      const SUGGESTED_KEYWORDS_EN = [
+        "rain", "quiet", "morning", "light", "winter", "memory", "기억", "새벽", "계절"
+      ];
+
+      const CARD_THEMES = [
+        {
+          id: "hanji",
+          name: "한지",
+          bgTop: "#F8F3E8",
+          bgBottom: "#ECE3D0",
+          ink: "#26211B",
+          muted: "#7A6F60",
+          accent: "#9A392D",
+          frame: "rgba(38, 33, 27, 0.16)",
+          grain: "rgba(95, 76, 48, 0.05)"
+        },
+        {
+          id: "night",
+          name: "밤하늘",
+          bgTop: "#131A2C",
+          bgBottom: "#222E4B",
+          ink: "#F2EFE8",
+          muted: "#A6B2CC",
+          accent: "#E0B973",
+          frame: "rgba(242, 239, 232, 0.16)",
+          grain: "rgba(255, 255, 255, 0.04)",
+          stars: true
+        },
+        {
+          id: "sunset",
+          name: "노을",
+          bgTop: "#F4C2A6",
+          bgBottom: "#D97F6C",
+          ink: "#2A1816",
+          muted: "#5A332D",
+          accent: "#6B2421",
+          frame: "rgba(42, 24, 22, 0.16)",
+          grain: "rgba(120, 42, 28, 0.05)"
+        },
+        {
+          id: "ink",
+          name: "잉크 다크",
+          bgTop: "#18181A",
+          bgBottom: "#101012",
+          ink: "#ECE6DC",
+          muted: "#958E83",
+          accent: "#CF6E5E",
+          frame: "rgba(236, 230, 220, 0.15)",
+          grain: "rgba(255, 255, 255, 0.035)"
+        },
+        {
+          id: "forest",
+          name: "숲속",
+          bgTop: "#24372E",
+          bgBottom: "#17251E",
+          ink: "#ECEEE7",
+          muted: "#A4B2A5",
+          accent: "#C9AD79",
+          frame: "rgba(236, 238, 231, 0.16)",
+          grain: "rgba(255, 255, 255, 0.04)"
+        }
+      ];
+
+      /* -----------------------------
+         Korean Particle (조사) Engine
+      ------------------------------ */
+      function hasBatchim(word) {
+        if (!word) return false;
+        const clean = word.trim();
+        const code = clean.charCodeAt(clean.length - 1);
+        if (code < 0xac00 || code > 0xd7a3) return false;
+        return (code - 0xac00) % 28 !== 0;
+      }
+
+      function hasRieulBatchim(word) {
+        if (!word) return false;
+        const clean = word.trim();
+        const code = clean.charCodeAt(clean.length - 1);
+        if (code < 0xac00 || code > 0xd7a3) return false;
+        return (code - 0xac00) % 28 === 8;
+      }
+
+      function josa(word, type) {
+        const w = word.trim();
+        if (!w) return "";
+        const b = hasBatchim(w);
+        const r = hasRieulBatchim(w);
+        switch (type) {
+          case "은는": return w + (b ? "은" : "는");
+          case "이가": return w + (b ? "이" : "가");
+          case "을를": return w + (b ? "을" : "를");
+          case "와과": return w + (b ? "과" : "와");
+          case "으로로": return w + (b && !r ? "으로" : "로");
+          case "이라는": return w + (b ? "이라는" : "라는");
+          case "이다": return w + (b ? "이다" : "다");
+          case "이야": return w + (b ? "이야" : "야");
+          case "이여": return w + (b ? "이여" : "여");
+          case "이란": return w + (b ? "이란" : "란");
+          case "이나": return w + (b ? "이나" : "나");
+          case "이면": return w + (b ? "이면" : "면");
+          case "이고": return w + (b ? "이고" : "고");
+          case "하나": return w + " 하나";
+          case "뿐": return w + "뿐";
+          case "만큼": return w + "만큼";
+          case "에": return w + "에";
+          case "의": return w + "의";
+          case "처럼": return w + "처럼";
+          default: return w;
+        }
+      }
+
+      function renderTemplate(tpl, kw) {
+        return tpl.replace(/\{kw(?::([^}]+))?\}/g, (_, particle) => {
+          return particle ? josa(kw, particle) : kw;
+        });
+      }
+
+      /* -----------------------------
+         1. Curated Korean Phrase Pool
+      ------------------------------ */
+      const CURATED_PHRASES = [
+        { cat: "essay", tone: "calm", len: "short", text: "아무 일도 일어나지 않은 날들이 모여 결국 내 삶의 가장 단단한 무늬가 된다." },
+        { cat: "essay", tone: "calm", len: "short", text: "괜찮다는 말을 아껴 두고서야 비로소 내 마음이 어디쯤 젖어 있는지 보였다." },
+        { cat: "essay", tone: "calm", len: "short", text: "서두르지 않고도 제자리에 닿는 것들이 있다는 사실을 계절에게서 배운다." },
+        { cat: "essay", tone: "poetic", len: "short", text: "기억은 늘 낡은 편지처럼 접힌 자국부터 먼저 바래기 시작한다." },
+        { cat: "essay", tone: "poetic", len: "short", text: "마음이 기우는 쪽에는 언제나 이름 붙이지 못한 옅은 바람이 분다." },
+        { cat: "essay", tone: "poetic", len: "short", text: "오래 붙잡고 있던 문장은 입 밖으로 꺼내는 순간 비로소 숨을 쉰다." },
+        { cat: "essay", tone: "warm", len: "short", text: "다정함은 거창한 약속보다 식지 않은 안부 한 줄에 더 오래 머문다." },
+        { cat: "essay", tone: "warm", len: "short", text: "오늘을 잘 견뎠다는 말만으로도 사람은 다시 내일을 열어 볼 힘을 얻는다." },
+        { cat: "essay", tone: "warm", len: "short", text: "누군가의 느린 보폭에 기꺼이 맞춰 걷는 일, 그게 내가 아는 가장 조용한 사랑이다." },
+        { cat: "essay", tone: "cool", len: "short", text: "설명이 길어지는 관계에는 이미 작별의 틈이 먼저 벌어져 있다." },
+        { cat: "essay", tone: "cool", len: "short", text: "익숙함이라는 말 뒤에 우리는 너무 많은 무심함을 숨겨 왔다." },
+        { cat: "essay", tone: "cool", len: "short", text: "상처는 타인이 건네지만, 그것을 오래 묵혀 두는 손은 대개 내 것이다." },
+        { cat: "essay", tone: "classic", len: "short", text: "세월은 말없이 흐르나, 마음속에 새겨진 결 하나만은 쉽게 지우지 못한다." },
+        { cat: "essay", tone: "classic", len: "short", text: "먼 길을 돌아온 뒤에야 비로소 곁에 머물던 이들의 온기를 헤아리게 된다." },
+        { cat: "essay", tone: "calm", len: "medium", text: "행복해지려 애쓸수록 하루가 자꾸 시험지처럼 느껴질 때가 있다.\n그럴 땐 그저 창문을 열어 바깥 공기를 한 번 들이마신 뒤, 오늘 할 일 가운데 가장 작은 하나만 해 두고 쉬기로 한다." },
+        { cat: "essay", tone: "poetic", len: "medium", text: "어떤 계절은 달력이 아니라 냄새와 온도로 먼저 도착한다.\n젖은 흙이 마르는 냄새, 소매 끝을 스치는 서늘한 공기 속에서 나는 또 한 번 지난 해의 나를 떠올렸다." },
+        { cat: "essay", tone: "warm", len: "medium", text: "완벽한 위로란 어쩌면 존재하지 않을지도 모른다.\n다만 아무 말 없이 맞은편에 앉아 함께 차 한 잔이 식을 때까지 기다려 주는 마음, 그것이면 충분한 날이 있다." },
+        { cat: "essay", tone: "cool", len: "medium", text: "모든 사람에게 좋은 사람으로 남으려다 정작 내 안의 목소리를 잃어버렸다.\n이제는 조금 낯설고 차가워 보이더라도, 내가 진심으로 지키고 싶은 경계 앞에 조용히 선을 긋는다." },
+        { cat: "essay", tone: "classic", len: "medium", text: "사람의 인연이란 강물에 띄운 등불과 같아, 한동안 나란히 흐르다가도 어느 굽이에서는 저마다의 물길을 택한다.\n그렇다고 지난밤을 밝혀 준 빛까지 사라지는 것은 아니니, 떠나보낸 자리에는 고요한 감사만 남겨 둔다." },
+
+        { cat: "novel", tone: "calm", len: "short", text: "빗줄기가 가늘어질 무렵, 골목 끝 가로등 아래로 젖은 아스팔트의 은빛 결이 천천히 드러났다." },
+        { cat: "novel", tone: "calm", len: "short", text: "그녀는 대답 대신 식어 버린 찻잔 테두리를 손끝으로 한 바퀴 쓸어내렸다." },
+        { cat: "novel", tone: "poetic", len: "short", text: "늦가을 해 질 녘의 구름은 오래된 수채화 번지듯 붉은 기운을 머금고 능선 너머로 내려앉았다." },
+        { cat: "novel", tone: "poetic", len: "short", text: "방 안의 침묵이 얇은 유리처럼 팽팽해져, 숨소리 하나에도 금이 갈 것만 같았다." },
+        { cat: "novel", tone: "warm", len: "short", text: "닫힌 문틈으로 새어 나온 부엌의 등빛이 추위에 얼어붙은 계단을 부드럽게 데우고 있었다." },
+        { cat: "novel", tone: "warm", len: "short", text: "오래된 서점 안에서는 먼지마저 오후 햇살을 머금은 채 느린 춤을 추었다." },
+        { cat: "novel", tone: "cool", len: "short", text: "그가 미소 지을 때마다 눈꼬리는 접혔지만, 정작 시선은 한겨울 강물처럼 미동도 하지 않았다." },
+        { cat: "novel", tone: "cool", len: "short", text: "새벽의 복도는 텅 비어 있었고, 벽시계의 초침 소리만이 메마른 뼈처럼 딱딱하게 울렸다." },
+        { cat: "novel", tone: "classic", len: "short", text: "안개가 자욱한 강나루 위로 젖은 노 젓는 소리만이 먼 기척처럼 아득히 퍼져 나갔다." },
+        { cat: "novel", tone: "classic", len: "short", text: "등잔불이 바람에 한 차례 일렁이자 벽에 드리운 그림자가 사람보다 먼저 고개를 숙였다." },
+        { cat: "novel", tone: "calm", len: "medium", text: "창밖에는 첫눈이라고 부르기엔 성긴 눈발이 가로등 불빛에 비쳐 흩날리고 있었다.\n그는 외투 주머니에 두 손을 깊이 찔러 넣은 채, 이미 불이 꺼진 이층 창문을 한참 더 올려다보았다." },
+        { cat: "novel", tone: "poetic", len: "medium", text: "오후의 햇빛이 커튼의 주름을 타고 내려와 마룻바닥 위에 비스듬한 섬을 만들었다.\n그 좁은 빛의 자락 위로 찻잔에서 피어오르는 김이 잠시 머물다가, 마치 오래전 기억처럼 허공으로 흩어졌다." },
+        { cat: "novel", tone: "warm", len: "medium", text: "역전 앞 작은 식당 유리창에는 하얀 김이 뽀얗게 서려 있었다.\n문을 열고 들어서자 얼었던 손끝이 눅진한 국물 냄새와 사람들의 낮은 웃음소리 속에서 먼저 풀리기 시작했다." },
+        { cat: "novel", tone: "cool", len: "medium", text: "회의실 안에는 누구도 먼저 입을 열지 않는 무거운 정적이 가라앉아 있었다.\n그녀는 서류철을 덮는 조용한 소리로 그 침묵을 가르며, 한 치의 흔들림도 없는 눈으로 맞은편을 바라보았다." },
+        { cat: "novel", tone: "classic", len: "medium", text: "밤이 깊어 갈수록 대숲을 스치는 바람 소리는 파도처럼 굵어졌다.\n창호지에 비친 달빛 아래, 그는 먹이 마른 붓을 내려놓고 말없이 북쪽 하늘을 응시했다." },
+
+        { cat: "opening", tone: "calm", len: "short", text: "우리가 마지막으로 같은 계절을 건넌 것은 유난히 비가 늦게 그치던 해였다." },
+        { cat: "opening", tone: "calm", len: "short", text: "누구나 한 번쯤은 이유도 모른 채 돌아가고 싶어지는 골목이 하나쯤 있다." },
+        { cat: "opening", tone: "poetic", len: "short", text: "그 사람의 이름은 내 안에서 가장 먼저 피어났다가 가장 늦게 진 꽃이었다." },
+        { cat: "opening", tone: "poetic", len: "short", text: "새벽 세 시, 도시가 가장 낮은 숨을 고를 때 그 편지는 내 책상 위에 놓여 있었다." },
+        { cat: "opening", tone: "warm", len: "short", text: "그해 겨울 우리를 살게 한 것은 난로가 아니라 매일 저녁 오가던 짧은 안부였다." },
+        { cat: "opening", tone: "warm", len: "short", text: "오래 닫아 두었던 문을 열었을 때, 뜻밖에도 안에서는 햇빛 냄새가 먼저 났다." },
+        { cat: "opening", tone: "cool", len: "short", text: "거짓말은 언제나 가장 그럴듯한 진실 한 조각을 빌려 입은 채 문 앞에 찾아온다." },
+        { cat: "opening", tone: "cool", len: "short", text: "모두가 기억에서 지워 버린 그날의 기록은, 하필 내 서랍 맨 밑바닥에서 시작되었다." },
+        { cat: "opening", tone: "classic", len: "short", text: "달도 기울고 종소리마저 멎은 밤, 닫혔던 북문 빗장이 소리 없이 열렸다." },
+        { cat: "opening", tone: "classic", len: "short", text: "옛사람들은 큰일이 벌어지기 전엔 반드시 바람의 결이 먼저 바뀐다고들 했다." },
+        { cat: "opening", tone: "calm", len: "medium", text: "편지는 겉봉투에 주소조차 적혀 있지 않았다.\n이상한 일은, 내가 그것을 받아 든 순간부터 누가 보냈는지 굳이 묻고 싶지 않았다는 점이다." },
+        { cat: "opening", tone: "poetic", len: "medium", text: "바다는 늘 멀리서 볼 때보다 가까이 다가가야 더 많은 소리를 감추고 있다는 것을 알게 된다.\n그날 내가 선착장 끝에 섰을 때, 파도 사이로 오래 잊고 있던 이름 하나가 천천히 밀려왔다." },
+        { cat: "opening", tone: "cool", len: "medium", text: "그가 사라진 지 정확히 일 년째 되는 날, 고장 난 괘종시계가 다시 울렸다.\n나는 수화기를 들기 전에 먼저 벽에 걸린 달력을 찢어 버렸다." },
+
+        { cat: "ending", tone: "calm", len: "short", text: "우리는 끝내 아무 말도 보태지 않았고, 그 침묵이 그날의 가장 정확한 대답이었다." },
+        { cat: "ending", tone: "calm", len: "short", text: "문을 닫고 나온 뒤에도 한동안 내 걸음은 익숙했던 방향을 따라 느리게 이어졌다." },
+        { cat: "ending", tone: "poetic", len: "short", text: "그날의 빛은 사라졌으나, 눈을 감으면 여전히 손바닥 위에는 옅은 온기가 남아 있다." },
+        { cat: "ending", tone: "poetic", len: "short", text: "돌아보지 않았기에 비로소 그 여름은 끝내 시들지 않는 한 장의 그림으로 남았다." },
+        { cat: "ending", tone: "warm", len: "short", text: "아직 끝나지 않은 이야기가 있다는 생각만으로, 내일 아침은 조금 덜 막막할 것 같았다." },
+        { cat: "ending", tone: "warm", len: "short", text: "그렇게 우리는 서로의 안부를 묻는 대신, 같은 하늘 아래 잘 지내자며 조용히 웃었다." },
+        { cat: "ending", tone: "cool", len: "short", text: "그 후로 나는 다시는 그 골목을 지나지 않았고, 누구에게도 그날의 결말을 들려주지 않았다." },
+        { cat: "ending", tone: "cool", len: "short", text: "불이 꺼진 방 안에서 가장 선명하게 남은 것은 떠난 이의 말이 아니라 닫힌 문의 소리였다." },
+        { cat: "ending", tone: "classic", len: "short", text: "이내 봄이 오고 꽃이 피었으나, 그해의 약조를 기억하는 이는 이제 아무도 없었다." },
+        { cat: "ending", tone: "classic", len: "short", text: "말없이 등을 돌린 그림자가 안개 너머로 스러졌고, 남은 것은 바람뿐이었다." },
+        { cat: "ending", tone: "calm", len: "medium", text: "나는 책상 위 메모지를 반으로 접어 서랍 가장 안쪽에 넣었다.\n언젠가 다시 꺼내 읽을 날이 올지도 모르지만, 오늘 밤에는 그저 덮어 두는 편이 더 좋았다." },
+        { cat: "ending", tone: "poetic", len: "medium", text: "기차가 멀어질수록 창밖의 불빛들은 하나의 긴 선으로 이어졌다.\n나는 그 선의 끝 어딘가에 우리가 끝내 부르지 못했던 계절이 조용히 매달려 있을 것만 같았다." },
+        { cat: "ending", tone: "warm", len: "medium", text: "길었던 하루의 끝에서 나는 비로소 미소를 지었다.\n모든 것이 제자리로 돌아온 것은 아니었지만, 그래도 여기까지 걸어온 내가 꽤 대견하게 느껴졌기 때문이다." },
+
+        { cat: "caption", tone: "calm", len: "short", text: "속도보다 방향을, 박수보다 평온을." },
+        { cat: "caption", tone: "calm", len: "short", text: "오늘의 몫만큼만 다정하고, 내일의 몫만큼만 걱정할 것." },
+        { cat: "caption", tone: "calm", len: "short", text: "조금 느려도 좋으니, 내 보폭을 잃지 말자." },
+        { cat: "caption", tone: "poetic", len: "short", text: "빛이 없는 밤에도 별은 늘 제 자리에서 반짝이고 있다." },
+        { cat: "caption", tone: "poetic", len: "short", text: "계절은 어김없이 돌아오고, 나도 나만의 속도로 피어난다." },
+        { cat: "caption", tone: "warm", len: "short", text: "충분히 잘 해내고 있다. 잠깐 숨을 골라도 괜찮다." },
+        { cat: "caption", tone: "warm", len: "short", text: "작은 친절 하나가 오늘의 공기를 바꾼다." },
+        { cat: "caption", tone: "warm", len: "short", text: "나에게 가장 먼저 건네야 할 말, 오늘도 고생 많았다." },
+        { cat: "caption", tone: "cool", len: "short", text: "불필요한 미련을 덜어낸 자리에 비로소 내가 남는다." },
+        { cat: "caption", tone: "cool", len: "short", text: "설명하지 않아도 전해지는 진심만 곁에 둔다." },
+        { cat: "caption", tone: "classic", len: "short", text: "뜻을 세웠으면 바람이 불어도 뿌리를 흔들지 말지어다." },
+        { cat: "caption", tone: "classic", len: "short", text: "고요히 닦은 마음은 어떠한 어둠도 쉽게 흐리지 못한다." },
+        { cat: "caption", tone: "calm", len: "medium", text: "완벽한 하루를 만들려 애쓰지 말자.\n그저 어제보다 조금 덜 조급하고, 나에게 조금 더 솔직한 하루면 충분하다." },
+        { cat: "caption", tone: "warm", len: "medium", text: "누군가와 비교하느라 오늘의 빛을 놓치지 말 것.\n너의 계절은 남들의 달력이 아니라 너만의 햇살을 따라 찾아온다." },
+
+        { cat: "sageuk", tone: "classic", len: "short", text: "마음이 향하는 곳을 어찌 칼끝으로 막으려 하십니까." },
+        { cat: "sageuk", tone: "classic", len: "short", text: "그날의 약조는 빗소리에 젖었을지언정 결코 지워지지 않았사옵니다." },
+        { cat: "sageuk", tone: "classic", len: "short", text: "세도가 아무리 높다 한들, 달빛 아래 선 이의 그림자까지 가릴 수는 없지 않소." },
+        { cat: "sageuk", tone: "poetic", len: "short", text: "낙화가 지듯 인연이 기울어도, 그 향기만은 붉은 인장처럼 오래 남는 법이오." },
+        { cat: "sageuk", tone: "poetic", len: "short", text: "그대를 떠올릴 적마다 차가운 먹빛이 오히려 따뜻하게 번지더이다." },
+        { cat: "sageuk", tone: "warm", len: "short", text: "멀리 돌아오셨소. 이제는 찬 바람 대신 따뜻한 찻물이나 드시오." },
+        { cat: "sageuk", tone: "warm", len: "short", text: "부디 무사히 돌아오시라. 이 자리에 등불 하나 꺼뜨리지 않고 기다리겠사옵니다." },
+        { cat: "sageuk", tone: "cool", len: "short", text: "거짓으로 쌓은 누각은 바람 한 줄기에도 소리 없이 무너지는 법이오." },
+        { cat: "sageuk", tone: "cool", len: "short", text: "자비란 이긴 자가 베푸는 치장이지, 살아남기 위해 내어 줄 틈이 아니오." },
+        { cat: "sageuk", tone: "calm", len: "short", text: "말이 길어지면 뜻이 흐려지니, 오늘은 그저 술이나 한 잔 나누십시다." },
+        { cat: "sageuk", tone: "classic", len: "medium", text: "대감, 세상의 이치라는 것이 언제나 높은 자리에서만 보이는 것은 아니옵니다.\n낮은 처마 아래에서 밤을 지새우는 이들의 한숨 속에, 때로는 나라의 내일이 더 선명히 비치는 법이옵니다." },
+        { cat: "sageuk", tone: "poetic", len: "medium", text: "창호지 너머로 떨어지는 매화 잎을 세다가 어느덧 밤을 꼬박 새웠소.\n차마 적어 보내지 못한 서찰이 책상 위에 쌓여 가는데, 정작 그대에게는 이리 말없는 계절만 건네는구려." },
+        { cat: "sageuk", tone: "warm", len: "medium", text: "험한 길을 홀로 건너오느라 얼마나 고단하셨소.\n오늘 밤만은 칼도 직함도 문밖에 내려놓고, 그저 오랜 벗처럼 마주 앉아 웃어 보십시다." }
+      ];
+
+      /* -----------------------------
+         2. Curated Hanja / Classical Pool
+      ------------------------------ */
+      const HANJA_PHRASES = [
+        // 위로 (comfort)
+        {
+          theme: "comfort",
+          hanja: "春來不似春",
+          reading: "춘래불사춘",
+          meaning: "봄이 왔지만 봄 같지 않다.",
+          usage: "계절은 풀렸으나 마음의 추위가 아직 가시지 않은 날의 에세이 소제목으로 잘 어울립니다."
+        },
+        {
+          theme: "comfort",
+          hanja: "雲外靑天",
+          reading: "운외청천",
+          meaning: "어두운 구름 너머에는 언제나 푸른 하늘이 펼쳐져 있다.",
+          usage: "지친 하루 끝에 조용히 건네는 위로의 문장이나 편지 말미에 얹기 좋습니다."
+        },
+        {
+          theme: "comfort",
+          hanja: "雨後地實",
+          reading: "우후지실",
+          meaning: "비가 온 뒤에 땅이 더욱 굳어진다.",
+          usage: "흔들림을 견디고 난 뒤의 담담한 회고와 회복의 서사에 어울리는 표현입니다."
+        },
+        {
+          theme: "comfort",
+          hanja: "塞翁之馬",
+          reading: "새옹지마",
+          meaning: "인생의 길흉화복은 늘 바뀌어 섣불리 단정할 수 없다.",
+          usage: "뜻밖의 좌절을 지나며 마음을 가라앉힐 때 가볍게 기대기 좋은 고사성어입니다."
+        },
+        {
+          theme: "comfort",
+          hanja: "心安理得",
+          reading: "심안리득",
+          meaning: "마음이 편안하면 삶의 이치도 자연히 제자리를 찾는다.",
+          usage: "조급함을 내려놓고 하루를 정리하는 일기나 다짐의 맺음말로 쓰기 좋습니다."
+        },
+        // 인연 (bond)
+        {
+          theme: "bond",
+          hanja: "一期一會",
+          reading: "일기일회",
+          meaning: "지금 이 만남은 생애에 단 한 번뿐인 소중한 인연이다.",
+          usage: "스쳐 간 사람이나 계절의 소중함을 되짚는 에세이 첫머리에 깊은 울림을 줍니다."
+        },
+        {
+          theme: "bond",
+          hanja: "水魚之交",
+          reading: "수어지교",
+          meaning: "물과 물고기처럼 떼려야 뗄 수 없는 깊은 우정과 신뢰.",
+          usage: "오랜 벗에게 건네는 감사 편지나 서사 속 신뢰 관계의 묘사로 어울립니다."
+        },
+        {
+          theme: "bond",
+          hanja: "以心傳心",
+          reading: "이심전심",
+          meaning: "말로 다 전하지 않아도 마음에서 마음으로 뜻이 통함.",
+          usage: "침묵 속에서도 편안한 관계를 그리는 장면이나 짧은 캡션에 잘 맞습니다."
+        },
+        {
+          theme: "bond",
+          hanja: "會者定離",
+          reading: "회자정리",
+          meaning: "만난 사람은 반드시 헤어지는 때가 온다.",
+          usage: "이별을 담담하게 받아들이는 결말 문단이나 고전풍 서사의 여운을 남깁니다."
+        },
+        {
+          theme: "bond",
+          hanja: "白頭如新",
+          reading: "백두여신",
+          meaning: "머리가 희어지도록 오래 사귀었으나 마음은 여전히 어제 만난 듯 새롭다.",
+          usage: "시간을 건너 이어지는 우정이나 변치 않는 인연을 기리는 글귀에 좋습니다."
+        },
+        // 의지 (will)
+        {
+          theme: "will",
+          hanja: "初志一貫",
+          reading: "초지일관",
+          meaning: "처음 세운 뜻을 끝까지 흔들림 없이 밀고 나간다.",
+          usage: "새로운 계절이나 목표를 앞둔 짧은 다짐의 문장으로 명료하게 쓰입니다."
+        },
+        {
+          theme: "will",
+          hanja: "臥薪嘗膽",
+          reading: "와신상담",
+          meaning: "쓴 쓸개를 맛보며 훗날을 위해 고통을 참고 뜻을 다진다.",
+          usage: "묵묵히 실력을 갈고닦는 인물의 내면 묘사나 결의의 장면에 힘이 실립니다."
+        },
+        {
+          theme: "will",
+          hanja: "百折不屈",
+          reading: "백절불굴",
+          meaning: "백 번 꺾여도 끝내 굴하지 않고 다시 일어선다.",
+          usage: "거듭된 실패 앞에서도 물러서지 않는 단단한 의지를 압축해 보여 줍니다."
+        },
+        {
+          theme: "will",
+          hanja: "日新又日新",
+          reading: "일신우일신",
+          meaning: "날마다 새로워지고 또 날마다 새로워진다.",
+          usage: "거창한 도약보다 매일 한 걸음씩 나아가겠다는 다짐에 담백하게 어울립니다."
+        },
+        {
+          theme: "will",
+          hanja: "水滴穿石",
+          reading: "수적천석",
+          meaning: "작은 물방울도 끊임없이 떨어지면 결국 단단한 바위를 뚫는다.",
+          usage: "꾸준함과 기록의 힘을 이야기하는 칼럼이나 독서 노트의 소제목에 적합합니다."
+        },
+        // 고독 (solitude)
+        {
+          theme: "solitude",
+          hanja: "獨夜不眠",
+          reading: "독야불면",
+          meaning: "홀로 깊은 밤을 지새우며 쉽게 잠들지 못함.",
+          usage: "새벽의 고요함과 풀리지 않는 생각을 담은 일기나 소설 도입부에 어울립니다."
+        },
+        {
+          theme: "solitude",
+          hanja: "孤影自憐",
+          reading: "고영자련",
+          meaning: "외로운 제 그림자를 보며 스스로를 가엾게 여김.",
+          usage: "혼자만의 긴 밤, 감정이 차분히 가라앉는 장면의 정서를 압축해 줍니다."
+        },
+        {
+          theme: "solitude",
+          hanja: "靜中動",
+          reading: "정중동",
+          meaning: "고요한 가운데에서도 깊은 움직임과 생기가 살아 있다.",
+          usage: "겉으로는 잠잠하지만 내면이 일렁이는 인물의 심리 묘사에 묘미가 있습니다."
+        },
+        {
+          theme: "solitude",
+          hanja: "月落烏啼",
+          reading: "월락오제",
+          meaning: "달은 기울고 까마귀는 울어 밤이 깊어 감을 알린다.",
+          usage: "고요한 새벽녘, 떠나간 시간의 여운을 풍경으로 그려 낼 때 쓰기 좋습니다."
+        },
+        {
+          theme: "solitude",
+          hanja: "萬籟俱寂",
+          reading: "만뢰구적",
+          meaning: "세상의 온갖 소리가 멎어 티끌 하나 없이 고요하다.",
+          usage: "눈 내린 밤이나 깊은 산사의 적막을 한 줄로 열어젖히는 표현입니다."
+        },
+        // 조선풍 (joseon)
+        {
+          theme: "joseon",
+          hanja: "一片丹心",
+          reading: "일편단심",
+          meaning: "한결같이 변치 않는 붉고 곧은 마음.",
+          usage: "사극풍 대사나 오래도록 지켜 온 신념을 드러내는 서찰 문구에 잘 맞습니다."
+        },
+        {
+          theme: "joseon",
+          hanja: "風樹之嘆",
+          reading: "풍수지탄",
+          meaning: "나무가 고요하고자 하나 바람이 그치지 않듯, 때를 놓쳐 효를 다하지 못한 탄식.",
+          usage: "늦게서야 깨달은 그리움과 회한을 담은 조선풍 서사에 깊은 애수를 더합니다."
+        },
+        {
+          theme: "joseon",
+          hanja: "歲寒松柏",
+          reading: "세한송백",
+          meaning: "모진 추위가 닥친 뒤에야 소나무와 잣나무의 푸른 절개를 비로소 안다.",
+          usage: "어려운 시절에도 곁을 지킨 이나 변치 않는 지조를 기리는 문장에 적합합니다."
+        },
+        {
+          theme: "joseon",
+          hanja: "明鏡止水",
+          reading: "명경지수",
+          meaning: "맑은 거울과 고요히 멈춘 물처럼 흐림 없는 마음.",
+          usage: "소란스러운 정국이나 감정의 파도 속에서 평정을 지키는 인물을 그릴 때 어울립니다."
+        },
+        {
+          theme: "joseon",
+          hanja: "雪中松栢",
+          reading: "설중송백",
+          meaning: "눈 속에서도 푸르름을 잃지 않는 소나무와 잣나무.",
+          usage: "서릿발 같은 현실 속에서도 꺾이지 않는 조선풍 주인공의 기개를 비유합니다."
+        },
+        // 서사 (narrative)
+        {
+          theme: "narrative",
+          hanja: "花無十日紅",
+          reading: "화무십일홍",
+          meaning: "아무리 붉고 화려한 꽃도 열흘을 넘기지 못하고 진다.",
+          usage: "권세의 무상함이나 계절의 덧없음을 환기하는 장편 서사의 복선으로 쓰입니다."
+        },
+        {
+          theme: "narrative",
+          hanja: "人間萬事",
+          reading: "인간만사",
+          meaning: "세상사람들이 겪는 온갖 일과 파란.",
+          usage: "긴 이야기의 막을 열거나 한 시대를 조망하는 에필로그 문장에 울림을 줍니다."
+        },
+        {
+          theme: "narrative",
+          hanja: "物極必反",
+          reading: "물극필반",
+          meaning: "무엇이든 극에 달하면 반드시 반대 방향으로 되돌아간다.",
+          usage: "이야기의 전환점이나 팽팽한 갈등이 뒤집히는 회차 제목으로 강렬합니다."
+        },
+        {
+          theme: "narrative",
+          hanja: "風雲之志",
+          reading: "풍운지지",
+          meaning: "바람과 구름을 타고 큰 뜻을 펼쳐 보려는 원대한 기개.",
+          usage: "청춘의 야망과 모험이 시작되는 도입부의 제목이나 인물 소개에 잘 어울립니다."
+        },
+        {
+          theme: "narrative",
+          hanja: "前塵往事",
+          reading: "전진왕사",
+          meaning: "먼지처럼 흘러가 버린 지난날의 모든 일들.",
+          usage: "과거의 미련을 조용히 덮고 새로운 장으로 넘어가는 결말의 소제목으로 좋습니다."
+        }
+      ];
+
+      /* -----------------------------
+         3. Curated English Phrase Pool
+      ------------------------------ */
+      const EN_PHRASES = [
+        // essay
+        {
+          cat: "essay",
+          text: "Some seasons arrive by the scent of wet pavement long before the calendar admits it.",
+          translation: "어떤 계절은 달력이 인정하기도 전에 젖은 보도블록의 냄새로 먼저 도착한다.",
+          tag: "계절 · 에세이 도입"
+        },
+        {
+          cat: "essay",
+          text: "The gentlest people are rarely spared; they simply learn how to keep their hands open anyway.",
+          translation: "가장 다정한 사람들이 상처를 비켜 가는 법은 드물다. 그들은 다만 그래도 손을 펴고 지내는 법을 배울 뿐이다.",
+          tag: "다정함 · 성찰"
+        },
+        {
+          cat: "essay",
+          text: "We spend years rehearsing grand explanations, only to discover silence says it more cleanly.",
+          translation: "우리는 몇 해에 걸쳐 거창한 해명을 연습하지만, 결국 침묵이 가장 말끔하게 말한다는 걸 뒤늦게 알게 된다.",
+          tag: "관계 · 담백한 결"
+        },
+        {
+          cat: "essay",
+          text: "Rest is not a prize earned at the edge of collapse; it is part of the rhythm that keeps us whole.",
+          translation: "휴식은 무너지기 직전에야 얻어내는 상이 아니라, 우리를 온전하게 지탱하는 리듬의 일부다.",
+          tag: "휴식 · 위로"
+        },
+        {
+          cat: "essay",
+          text: "Memory rarely preserves the event itself; it keeps the light that fell across the table.",
+          translation: "기억은 사건 자체를 좀처럼 보존하지 않는다. 그저 탁자 위에 떨어지던 빛의 결을 간직할 뿐이다.",
+          tag: "기억 · 시적인 산문"
+        },
+        {
+          cat: "essay",
+          text: "Growing older feels less like losing youth and more like learning which rooms no longer need to be entered.",
+          translation: "나이를 먹는다는 것은 젊음을 잃는 일이라기보다, 이제 더는 들어가지 않아도 될 방을 알아 가는 일에 가깝다.",
+          tag: "성숙 · 에세이"
+        },
+        {
+          cat: "essay",
+          text: "Even an ordinary Tuesday carries a quiet mercy if you stop rushing long enough to notice the morning light.",
+          translation: "평범한 화요일에도 조용한 다정함이 깃들어 있다. 아침빛을 알아차릴 만큼만 서두름을 멈춘다면 말이다.",
+          tag: "일상 · 따뜻한 시선"
+        },
+        // novel
+        {
+          cat: "novel",
+          text: "The envelope bore no return address, only a faint crease as if someone had hesitated before sealing it.",
+          translation: "봉투에는 보낸 이의 주소가 적혀 있지 않았고, 봉하기 전에 잠시 망설인 듯 옅은 접힘 자국만 남아 있었다.",
+          tag: "소설 도입 · 미스터리"
+        },
+        {
+          cat: "novel",
+          text: "By three in the morning, the city breathes low enough that every unanswered question sounds twice as loud.",
+          translation: "새벽 세 시가 되면 도시는 숨소리를 낮추고, 덕분에 답하지 못한 모든 질문이 두 배는 크게 들린다.",
+          tag: "새벽 · 내면 묘사"
+        },
+        {
+          cat: "novel",
+          text: "He folded the map twice without looking at it, already knowing the road had changed since last winter.",
+          translation: "그는 지도를 보지도 않은 채 두 번 접었다. 지난겨울 이후 그 길이 이미 달라졌음을 알고 있었으니까.",
+          tag: "장면 전환 · 절제된 문장"
+        },
+        {
+          cat: "novel",
+          text: "Rain thinned into silver mist along the iron fence, and for the first time all week nobody spoke.",
+          translation: "철제 울타리를 따라 빗줄기가 은빛 안개처럼 옅어졌고, 그 주 들어 처음으로 아무도 입을 열지 않았다.",
+          tag: "풍경 묘사 · 고요한 긴장"
+        },
+        {
+          cat: "novel",
+          text: "Her smile stayed polite, crisp as starched linen, while her eyes remained somewhere ten years earlier.",
+          translation: "그녀의 미소는 풀 먹인 린넨처럼 단정하고 예의 발랐지만, 눈빛은 십 년 전 어느 자리에 머물러 있었다.",
+          tag: "인물 묘사 · 서늘한 결"
+        },
+        {
+          cat: "novel",
+          text: "The café closed an hour ago, yet two cups still stood steaming beneath the amber awning.",
+          translation: "카페는 한 시간 전에 문을 닫았지만, 호박색 차양 아래에는 아직 김이 오르는 찻잔 두 개가 남아 있었다.",
+          tag: "첫 문장 · 서사 암시"
+        },
+        // caption
+        {
+          cat: "caption",
+          text: "Move gently, keep your own pace, and let the unfinished wait until tomorrow.",
+          translation: "부드럽게 움직이고, 내 보폭을 지키고, 끝내지 못한 일은 내일까지 잠시 기다리게 하자.",
+          tag: "짧은 다짐 · 저녁 캡션"
+        },
+        {
+          cat: "caption",
+          text: "Less noise, truer hours.",
+          translation: "소음은 덜어내고, 시간은 더 진실하게.",
+          tag: "미니멀 · 프로필 문구"
+        },
+        {
+          cat: "caption",
+          text: "Still learning how to stay soft without losing my edges.",
+          translation: "내 결을 잃지 않으면서도 부드럽게 머무는 법을 여전히 배우는 중.",
+          tag: "자기 기록 · SNS 캡션"
+        },
+        {
+          cat: "caption",
+          text: "Collect quiet mornings like small keepsakes.",
+          translation: "고요한 아침들을 작은 기념품처럼 모아 둔다.",
+          tag: "아침 · 기록 캡션"
+        },
+        {
+          cat: "caption",
+          text: "You do not have to bloom on someone else's calendar.",
+          translation: "다른 사람의 달력에 맞춰 피어날 필요는 없다.",
+          tag: "위로 · 짧은 다짐"
+        },
+        {
+          cat: "caption",
+          text: "Keep the promise you made to your quieter self.",
+          translation: "조금 더 조용했던 나 자신과 했던 약속을 지킬 것.",
+          tag: "다짐 · 한 줄"
+        },
+        // lingering
+        {
+          cat: "lingering",
+          text: "We walked separate streets under the same amber lamps and pretended it was only weather.",
+          translation: "우리는 같은 호박색 가로등 아래 서로 다른 길을 걸으며, 그저 날씨 탓인 척했다.",
+          tag: "이별 · 여운"
+        },
+        {
+          cat: "lingering",
+          text: "Nothing broke dramatically; the door simply stopped opening from both sides.",
+          translation: "요란하게 부서진 것은 없었다. 다만 문이 더는 양쪽에서 열리지 않게 되었을 뿐이다.",
+          tag: "결말 · 절제된 슬픔"
+        },
+        {
+          cat: "lingering",
+          text: "Some goodbyes echo softly for years, tucked between pages you forgot you marked.",
+          translation: "어떤 작별은 접어 둔 줄도 잊어버린 책장 사이에 끼여 몇 해 동안 나지막이 울린다.",
+          tag: "기억 · 결말"
+        },
+        {
+          cat: "lingering",
+          text: "I left the window cracked open, not expecting a return, only letting the night air finish the sentence.",
+          translation: "돌아오기를 바라서가 아니라, 밤공기가 못다 한 문장을 마저 끝내 주길 바라며 창문을 조금 열어 두었다.",
+          tag: "밤 · 여운 있는 결말"
+        },
+        {
+          cat: "lingering",
+          text: "Long after the train vanished, the platform kept the faint scent of cedar and unspoken apologies.",
+          translation: "기차가 사라진 지 한참 뒤에도 승강장에는 삼나무 향과 끝내 건네지 못한 사과가 옅게 남아 있었다.",
+          tag: "에필로그 · 잔상"
+        },
+        {
+          cat: "lingering",
+          text: "What remained was never regret, only a tender curiosity about the version of us that stayed.",
+          translation: "남은 것은 후회가 아니었다. 그 자리에 머물렀던 우리의 또 다른 모습을 향한 옅은 궁금증뿐이었다.",
+          tag: "회고 · 담담한 여운"
+        }
+      ];
+
+      /* -----------------------------
+         Modular Keyword Templates (KO)
+      ------------------------------ */
+      const KEYWORD_TEMPLATES = {
+        essay: {
+          short: [
+            { tone: "calm", text: "어쩌면 우리가 오래 찾아 헤맨 것은 거창한 답이 아니라, {kw:을를} 가만히 바라볼 줄 아는 여유였는지도 모른다." },
+            { tone: "calm", text: "{kw:은는} 서둘러 붙잡으려 할수록 손가락 사이로 조용히 흘러내리곤 했다." },
+            { tone: "poetic", text: "{kw:이가} 스치고 지나간 자리마다 계절은 늘 한 뼘쯤 더 깊어져 있었다." },
+            { tone: "poetic", text: "말로 다 옮기지 못한 마음은 대개 {kw:의} 모양으로 오래 남아 빛난다." },
+            { tone: "warm", text: "지친 하루 끝에 {kw:하나}만 떠올려도 숨결이 한결 부드러워질 때가 있다." },
+            { tone: "warm", text: "누군가와 {kw:을를} 나눌 수 있다는 사실만으로 오늘 하루는 충분히 따뜻했다." },
+            { tone: "cool", text: "우리는 {kw:이라는} 말 뒤에 너무 많은 핑계를 조용히 접어 두어 왔다." },
+            { tone: "classic", text: "세월이 흘러도 마음 한구석에 내려앉은 {kw:은는} 쉽게 바래지 않는 법이다." }
+          ],
+          medium: [
+            { tone: "calm", text: "오래 전에는 {kw:이가} 사라지면 모든 것이 끝날 줄만 알았다.\n시간이 흐른 뒤에야 알았다. 사라진 자리에 남은 고요함까지도 내 삶의 일부라는 것을." },
+            { tone: "poetic", text: "어느 날 문득 {kw:을를} 마주했을 때, 나는 한동안 발걸음을 떼지 못했다.\n잊었다고 믿었던 계절이 마치 어젯밤 일처럼 맑은 기척으로 돌아와 있었기 때문이다." },
+            { tone: "warm", text: "살아가는 일은 거창한 기적을 기다리는 것이 아닐지도 모른다.\n그저 작은 {kw:을를} 소중히 여길 줄 아는 마음 하나면, 꽤 먼 길도 덜 외롭게 걸어갈 수 있다." },
+            { tone: "cool", text: "모두가 {kw:을를} 아름답다고 말할 때 나는 그 이면의 차가운 그림자를 먼저 보았다.\n솔직하게 말하자면, 이제는 듣기 좋은 말보다 담백한 진심이 더 편하다." }
+          ]
+        },
+        novel: {
+          short: [
+            { tone: "calm", text: "창밖으로 {kw:이가} 조용히 번져 나갈 무렵, 방 안의 시계 소리마저 한결 느려진 듯했다." },
+            { tone: "poetic", text: "빛이 기울어 갈수록 {kw:의} 윤곽은 낡은 은빛 그림자처럼 아득하고 선명해졌다." },
+            { tone: "warm", text: "문틈으로 스며든 {kw:이가} 차갑게 식어 가던 공기를 천천히 데우고 있었다." },
+            { tone: "cool", text: "그는 {kw:이라는} 단어 앞에서 잠시 숨을 멈추더니, 한 치의 흔들림도 없는 눈으로 고개를 저었다." },
+            { tone: "classic", text: "달빛이 낮게 내려앉은 처마 끝으로 {kw:이가} 소리 없이 흩어지며 밤을 깊게 적셨다." }
+          ],
+          medium: [
+            { tone: "calm", text: "탁자 위에는 여전히 {kw:이가} 닿아 있던 자국이 옅게 남아 있었다.\n그녀는 아무 말도 하지 않은 채 그 자리를 손끝으로 가만히 쓸어 보았다." },
+            { tone: "poetic", text: "저녁 어스름이 골목을 채우기 시작하자, {kw:의} 기척이 천천히 가까워졌다.\n누군가의 오래된 한숨처럼 젖은 공기가 소매 끝에 가볍게 감겨들었다." },
+            { tone: "cool", text: "정적이 길어질수록 {kw:은는} 오히려 더 날카로운 기척으로 방안의 공기를 갈랐다.\n먼저 시선을 피한 쪽이 결국 그날의 패배를 인정한 셈이었다." }
+          ]
+        },
+        opening: {
+          short: [
+            { tone: "calm", text: "우리의 이야기가 정말로 시작된 것은, 우연히 {kw:을를} 마주친 바로 그 오후였다." },
+            { tone: "poetic", text: "그날 이후로 내게 {kw:은는} 하나의 계절이 아니라 한 사람의 이름이 되었다." },
+            { tone: "warm", text: "기억을 더듬어 보면 언제나 맨 앞장에는 {kw:와과} 함께 웃던 얼굴이 놓여 있다." },
+            { tone: "cool", text: "모든 어긋남은 내가 그날 {kw:을를} 외면한 아주 사소한 순간에서 비롯되었다." },
+            { tone: "classic", text: "하늘도 숨을 죽이고 {kw:이가} 번지던 밤, 봉인되었던 서찰 하나가 세상 밖으로 나왔다." }
+          ],
+          medium: [
+            { tone: "calm", text: "나는 아직도 그날 보았던 {kw:을를} 또렷이 기억한다.\n별다른 사건도 없던 평범한 하루였는데, 이상하게도 그 장면만은 좀처럼 지워지지 않는다." },
+            { tone: "poetic", text: "사람들은 대개 끝이 온 뒤에야 시작을 되짚어 본다고들 말한다.\n내게 그 모든 시작의 한가운데에는 언제나 말없이 빛나던 {kw:이가} 서 있었다." },
+            { tone: "cool", text: "{kw:이라는} 단어가 다시 내 앞에 놓였을 때, 나는 이미 늦었다는 것을 직감했다.\n그래도 돌아가지 않기로 한 것은, 이번에는 끝을 직접 보고 싶었기 때문이다." }
+          ]
+        },
+        ending: {
+          short: [
+            { tone: "calm", text: "그렇게 {kw:은는} 조용히 제자리로 돌아갔고, 우리도 더는 뒤를 돌아보지 않았다." },
+            { tone: "poetic", text: "계절이 몇 번이고 바뀌어도 내 마음의 창가에는 아직 {kw:의} 여운이 남아 있다." },
+            { tone: "warm", text: "멀리 돌아왔지만, 그래도 끝내 {kw:을를} 잃지 않고 여기까지 왔다면 그것으로 충분했다." },
+            { tone: "cool", text: "남겨진 것은 닫힌 문 하나와, 끝내 아무에게도 꺼내지 못한 {kw:뿐}이었다." },
+            { tone: "classic", text: "훗날 바람이 그곳을 지날 적마다, 오래전의 {kw:은는} 전설처럼 나지막이 불리리라." }
+          ],
+          medium: [
+            { tone: "calm", text: "나는 {kw:을를} 천천히 접어 가장 아끼는 책 사이에 끼워 두었다.\n언젠가 우연히 펼치는 날이 온다면, 그때는 지금보다 조금 더 편안하게 웃을 수 있을 것이다." },
+            { tone: "poetic", text: "먼 불빛들이 하나둘 꺼져 갈 때까지 나는 그 자리에 서 있었다.\n차마 건네지 못한 {kw:이가} 밤공기 속으로 부드럽게 녹아들며 긴 하루를 조용히 닫았다." },
+            { tone: "classic", text: "세월은 모든 이름을 지운다지만, 그날의 {kw:만큼}은 붓끝으로도 쉽게 덮지 못하리라.\n그저 이 한 잔을 비우며, 가 버린 계절에 조용히 예를 올릴 뿐이다." }
+          ]
+        },
+        caption: {
+          short: [
+            { tone: "calm", text: "오늘만큼은 {kw:을를} 서두르지 말고, 천천히 내 보폭대로." },
+            { tone: "poetic", text: "마음이 머무는 곳에 언제나 맑은 {kw:이가} 깃들기를." },
+            { tone: "warm", text: "작은 {kw:하나}로도 오늘 하루는 충분히 빛날 수 있다." },
+            { tone: "cool", text: "흔들릴 때마다 나를 붙잡아 주는 것은 결국 단단한 {kw:이다}." },
+            { tone: "classic", text: "{kw:을를} 품은 뜻이 고요하다면, 어떤 바람에도 쉬이 흔들리지 않는다." }
+          ],
+          medium: [
+            { tone: "warm", text: "바쁜 하루에 치여 자꾸만 {kw:을를} 잊어버리는 요즘.\n잠시 멈춰 서서 내 마음이 진짜로 원하는 결을 다시 챙겨 보기로 한다." },
+            { tone: "calm", text: "모든 걸 다 잘하려 애쓸 필요는 없다.\n오늘 내 곁에 놓인 {kw:에} 온전히 마음을 두는 것, 그이면 충분하다." }
+          ]
+        },
+        sageuk: {
+          short: [
+            { tone: "classic", text: "그날의 {kw:은는} 비바람에 젖었을지언정 결코 내 마음에서 지워지지 않았사옵니다." },
+            { tone: "poetic", text: "{kw:이가} 번지듯 그대를 향한 뜻도 밤새 소리 없이 깊어 가더이다." },
+            { tone: "warm", text: "부디 {kw:을를} 잃지 마시오. 이 험한 세상 끝에서도 내가 그대를 기억하겠소." },
+            { tone: "cool", text: "{kw:이라는} 명분 뒤에 숨은 탐욕은 이미 온 천하가 다 알고 있소." },
+            { tone: "calm", text: "{kw:의} 결을 억지로 돌리려 하지 마시오. 순리란 본디 제 길을 찾아 흐르는 법이니." }
+          ],
+          medium: [
+            { tone: "classic", text: "세도가들이 아무리 {kw:을를} 가리려 한들, 백성의 눈과 귀까지 틀어막을 수는 없사옵니다.\n어두운 밤이 깊을수록 작은 등불 하나의 빛이 더욱 멀리 퍼지는 법이옵니다." },
+            { tone: "poetic", text: "달이 기울도록 홀로 {kw:을를} 떠올리며 먹만 갈다가 밤을 지새웠소.\n차마 글로 옮기지 못한 정이 이리 무거울 줄은 예전엔 미처 몰랐구려." }
+          ]
+        }
+      };
+
+      /* -----------------------------
+         App State
+      ------------------------------ */
+      const state = {
+        activeTab: "generator",
+        mode: "ko", // 'ko' | 'hanja' | 'en' | 'mixed'
+        category: "essay",
+        tone: "all",
+        length: "short",
+        hanjaTheme: "all",
+        enCategory: "all",
+        batchCount: 3,
+        keyword: "",
+        currentResults: [],
+        archive: [],
+        archiveFilter: "all", // 'all' | 'ko' | 'hanja' | 'en'
+        archiveSearch: "",
+        recentKeys: [],
+        card: {
+          phrase: null,
+          theme: "hanji",
+          font: "serif",
+          align: "center",
+          author: ""
+        }
+      };
+
+      /* -----------------------------
+         DOM Helpers & Storage
+      ------------------------------ */
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      function loadArchive() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("mungu_gongbang_archive_v1");
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.map((item) => ({ lang: "ko", ...item }));
+        } catch {
+          return [];
+        }
+      }
+
+      function saveArchive() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.archive));
+        } catch {
+          showToast("저장 공간에 접근할 수 없어 임시로만 보관됩니다.");
+        }
+        updateArchiveBadge();
+      }
+
+      function loadTheme() {
+        try {
+          return localStorage.getItem(THEME_KEY) || "light";
+        } catch {
+          return "light";
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch {}
+        const icon = $("#themeIcon");
+        if (theme === "dark") {
+          icon.innerHTML = `<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>`;
+        } else {
+          icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        }
+      }
+
+      function showToast(msg) {
+        const region = $("#toastRegion");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(() => {
+          el.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+          el.style.opacity = "0";
+          el.style.transform = "translateY(8px)";
+          setTimeout(() => el.remove(), 260);
+        }, 2100);
+      }
+
+      function copyText(text, successMsg = "문구를 복사했습니다.") {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch {
+          showToast("복사에 실패했습니다. 직접 선택해 주세요.");
+        }
+        ta.remove();
+      }
+
+      function getCategoryLabel(lang, id) {
+        if (lang === "hanja") {
+          const found = HANJA_THEMES.find((c) => c.id === id);
+          return found ? found.label : id;
+        }
+        if (lang === "en") {
+          const found = EN_CATEGORIES.find((c) => c.id === id);
+          return found ? found.label : id;
+        }
+        const found = CATEGORIES.find((c) => c.id === id);
+        return found ? found.label : id;
+      }
+
+      function getToneLabel(id) {
+        const found = TONES.find((t) => t.id === id);
+        return found ? found.label : id;
+      }
+
+      function getLangLabel(lang) {
+        if (lang === "hanja") return "한자";
+        if (lang === "en") return "영어";
+        return "한국어";
+      }
+
+      function formatCopyPayload(item) {
+        if (item.lang === "hanja") {
+          const parts = [item.reading ? `${item.text} (${item.reading})` : item.text];
+          if (item.meaning) parts.push(item.meaning);
+          if (item.usage) parts.push(`활용: ${item.usage}`);
+          if (item.author) parts.push(`— ${item.author}`);
+          return parts.join("\n");
+        }
+        if (item.lang === "en") {
+          const parts = [item.text];
+          if (item.translation) parts.push(item.translation);
+          if (item.author) parts.push(`— ${item.author}`);
+          return parts.join("\n");
+        }
+        return item.author ? `${item.text}\n— ${item.author}` : item.text;
+      }
+
+      function formatDate(ts) {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return "";
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}.${m}.${day}`;
+      }
+
+      function makeId() {
+        return "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      /* -----------------------------
+         Phrase Generation Engine
+      ------------------------------ */
+      function buildKoPool(kw) {
+        const { category, tone, length } = state;
+        const pool = [];
+
+        if (kw) {
+          const kwBucket = (KEYWORD_TEMPLATES[category] && KEYWORD_TEMPLATES[category][length]) || [];
+          kwBucket.forEach((tpl) => {
+            if (tone === "all" || tpl.tone === tone) {
+              pool.push({
+                key: `kw:${category}:${length}:${tpl.tone}:${tpl.text}:${kw}`,
+                lang: "ko",
+                text: renderTemplate(tpl.text, kw),
+                cat: category,
+                tone: tpl.tone,
+                len: length,
+                keyword: kw
+              });
+            }
+          });
+          if (pool.length < 5) {
+            kwBucket.forEach((tpl) => {
+              const key = `kw:${category}:${length}:${tpl.tone}:${tpl.text}:${kw}`;
+              if (!pool.some((p) => p.key === key)) {
+                pool.push({
+                  key,
+                  lang: "ko",
+                  text: renderTemplate(tpl.text, kw),
+                  cat: category,
+                  tone: tpl.tone,
+                  len: length,
+                  keyword: kw
+                });
+              }
+            });
+          }
+          if (pool.length < state.batchCount) {
+            const otherLen = length === "short" ? "medium" : "short";
+            const altBucket = (KEYWORD_TEMPLATES[category] && KEYWORD_TEMPLATES[category][otherLen]) || [];
+            altBucket.forEach((tpl) => {
+              pool.push({
+                key: `kw:${category}:${otherLen}:${tpl.tone}:${tpl.text}:${kw}`,
+                lang: "ko",
+                text: renderTemplate(tpl.text, kw),
+                cat: category,
+                tone: tpl.tone,
+                len: otherLen,
+                keyword: kw
+              });
+            });
+          }
+          CURATED_PHRASES.forEach((p) => {
+            if (p.text.includes(kw) && p.cat === category) {
+              pool.push({ key: `cur:${p.cat}:${p.text}`, lang: "ko", ...p, keyword: kw });
+            }
+          });
+          return pool;
+        }
+
+        const exact = CURATED_PHRASES.filter(
+          (p) => p.cat === category && p.len === length && (tone === "all" || p.tone === tone)
+        );
+        exact.forEach((p) => pool.push({ key: `cur:${p.cat}:${p.text}`, lang: "ko", ...p, keyword: "" }));
+
+        if (pool.length < state.batchCount) {
+          CURATED_PHRASES.filter((p) => p.cat === category && p.len === length).forEach((p) => {
+            const key = `cur:${p.cat}:${p.text}`;
+            if (!pool.some((x) => x.key === key)) {
+              pool.push({ key, lang: "ko", ...p, keyword: "" });
+            }
+          });
+        }
+        if (pool.length < state.batchCount) {
+          CURATED_PHRASES.filter((p) => p.cat === category).forEach((p) => {
+            const key = `cur:${p.cat}:${p.text}`;
+            if (!pool.some((x) => x.key === key)) {
+              pool.push({ key, lang: "ko", ...p, keyword: "" });
+            }
+          });
+        }
+        return pool;
+      }
+
+      function buildHanjaPool(kw) {
+        const theme = state.hanjaTheme;
+        let items = HANJA_PHRASES.filter((h) => theme === "all" || h.theme === theme);
+
+        if (kw) {
+          const q = kw.toLowerCase();
+          const matched = items.filter((h) =>
+            h.hanja.includes(kw) ||
+            h.reading.includes(kw) ||
+            h.meaning.toLowerCase().includes(q) ||
+            h.usage.toLowerCase().includes(q)
+          );
+          if (matched.length) {
+            items = matched;
+          } else {
+            // Search across all themes before falling back
+            const globalMatch = HANJA_PHRASES.filter((h) =>
+              h.hanja.includes(kw) ||
+              h.reading.includes(kw) ||
+              h.meaning.toLowerCase().includes(q) ||
+              h.usage.toLowerCase().includes(q)
+            );
+            if (globalMatch.length) {
+              items = globalMatch;
+            }
+          }
+        }
+
+        return items.map((h) => ({
+          key: `hj:${h.hanja}`,
+          lang: "hanja",
+          text: h.hanja,
+          reading: h.reading,
+          meaning: h.meaning,
+          usage: h.usage,
+          cat: h.theme,
+          tone: "classic",
+          len: "short",
+          keyword: kw && (h.hanja.includes(kw) || h.reading.includes(kw) || h.meaning.includes(kw) || h.usage.includes(kw)) ? kw : ""
+        }));
+      }
+
+      function buildEnPool(kw) {
+        const cat = state.enCategory;
+        let items = EN_PHRASES.filter((e) => cat === "all" || e.cat === cat);
+
+        if (kw) {
+          const q = kw.toLowerCase();
+          const matched = items.filter((e) =>
+            e.text.toLowerCase().includes(q) ||
+            e.translation.toLowerCase().includes(q) ||
+            e.tag.toLowerCase().includes(q)
+          );
+          if (matched.length) {
+            items = matched;
+          } else {
+            const globalMatch = EN_PHRASES.filter((e) =>
+              e.text.toLowerCase().includes(q) ||
+              e.translation.toLowerCase().includes(q) ||
+              e.tag.toLowerCase().includes(q)
+            );
+            if (globalMatch.length) {
+              items = globalMatch;
+            }
+          }
+        }
+
+        return items.map((e) => ({
+          key: `en:${e.text}`,
+          lang: "en",
+          text: e.text,
+          translation: e.translation,
+          tag: e.tag,
+          cat: e.cat,
+          tone: "poetic",
+          len: "short",
+          keyword: kw && (e.text.toLowerCase().includes(kw.toLowerCase()) || e.translation.includes(kw) || e.tag.includes(kw)) ? kw : ""
+        }));
+      }
+
+      function buildCandidatePool() {
+        const kw = state.keyword.trim();
+        if (state.mode === "hanja") return buildHanjaPool(kw);
+        if (state.mode === "en") return buildEnPool(kw);
+        if (state.mode === "mixed") {
+          const koAll = CURATED_PHRASES.map((p) => ({ key: `cur:${p.cat}:${p.text}`, lang: "ko", ...p, keyword: "" }));
+          const hjAll = buildHanjaPool(kw);
+          const enAll = buildEnPool(kw);
+          const koFiltered = kw ? buildKoPool(kw) : koAll;
+          return shuffle([...koFiltered, ...hjAll, ...enAll]);
+        }
+        return buildKoPool(kw);
+      }
+
+      function pickBatch(pool, count) {
+        const fresh = pool.filter((item) => !state.recentKeys.includes(item.key));
+        if (fresh.length >= count) {
+          return shuffle(fresh).slice(0, count);
+        }
+        const first = shuffle(fresh);
+        const rest = shuffle(pool.filter((item) => !first.some((f) => f.key === item.key)));
+        state.recentKeys = [];
+        return first.concat(rest).slice(0, Math.min(count, pool.length));
+      }
+
+      function generatePhrases() {
+        const kw = state.keyword.trim();
+        let chosen = [];
+
+        if (state.mode === "mixed") {
+          const koPool = kw ? buildKoPool(kw) : CURATED_PHRASES.map((p) => ({ key: `cur:${p.cat}:${p.text}`, lang: "ko", ...p, keyword: "" }));
+          const hjPool = buildHanjaPool(kw);
+          const enPool = buildEnPool(kw);
+          const combined = [];
+          const buckets = shuffle([koPool, hjPool, enPool]);
+          // Ensure diverse language mix when batch >= 3
+          if (state.batchCount >= 3) {
+            buckets.forEach((b) => {
+              const pick = pickBatch(b, 1);
+              if (pick[0]) combined.push(pick[0]);
+            });
+          }
+          const remainingCount = state.batchCount - combined.length;
+          if (remainingCount > 0) {
+            const all = [...koPool, ...hjPool, ...enPool].filter((x) => !combined.some((c) => c.key === x.key));
+            combined.push(...pickBatch(all, remainingCount));
+          }
+          chosen = shuffle(combined).slice(0, state.batchCount);
+        } else {
+          const pool = buildCandidatePool();
+          chosen = pickBatch(pool, state.batchCount);
+        }
+
+        state.currentResults = chosen.map((item) => ({
+          id: makeId(),
+          lang: item.lang || "ko",
+          text: item.text,
+          reading: item.reading || "",
+          meaning: item.meaning || "",
+          usage: item.usage || "",
+          translation: item.translation || "",
+          tag: item.tag || "",
+          cat: item.cat,
+          tone: item.tone || "calm",
+          len: item.len || "short",
+          keyword: item.keyword || "",
+          author: "",
+          custom: false,
+          createdAt: Date.now()
+        }));
+
+        chosen.forEach((c) => state.recentKeys.push(c.key));
+        if (state.recentKeys.length > 60) {
+          state.recentKeys = state.recentKeys.slice(-60);
+        }
+
+        renderResults();
+      }
+
+      function isSaved(text) {
+        const normalized = text.trim();
+        return state.archive.some((item) => item.text.trim() === normalized);
+      }
+
+      function toggleFavorite(phrase) {
+        const normalized = phrase.text.trim();
+        const idx = state.archive.findIndex((item) => item.text.trim() === normalized);
+        if (idx >= 0) {
+          state.archive.splice(idx, 1);
+          saveArchive();
+          showToast("보관함에서 해제했습니다.");
+        } else {
+          state.archive.unshift({
+            id: makeId(),
+            lang: phrase.lang || "ko",
+            text: phrase.text,
+            reading: phrase.reading || "",
+            meaning: phrase.meaning || "",
+            usage: phrase.usage || "",
+            translation: phrase.translation || "",
+            tag: phrase.tag || "",
+            cat: phrase.cat,
+            tone: phrase.tone || "calm",
+            len: phrase.len || "short",
+            keyword: phrase.keyword || "",
+            author: phrase.author || "",
+            custom: Boolean(phrase.custom),
+            createdAt: Date.now()
+          });
+          saveArchive();
+          showToast("보관함에 담았습니다.");
+        }
+        renderResults();
+        if (state.activeTab === "archive") renderArchive();
+      }
+
+      /* -----------------------------
+         Rendering UI Controls
+      ------------------------------ */
+      function renderKeywordSuggestions() {
+        let list = SUGGESTED_KEYWORDS_KO;
+        let label = "선택 키워드 조합";
+        let hint = "입력한 낱말에 맞춰 조사를 자연스럽게 잇습니다";
+        let placeholder = "예: 비, 기억, 새벽, 약속, 창가 (비워두면 자유 생성)";
+
+        if (state.mode === "hanja") {
+          list = SUGGESTED_KEYWORDS_HANJA;
+          label = "뜻 · 키워드로 찾기";
+          hint = "한자, 독음, 뜻풀이, 예문에서 찾습니다";
+          placeholder = "예: 마음, 달, 인연, 바람, 春 (비워두면 자유 생성)";
+        } else if (state.mode === "en") {
+          list = SUGGESTED_KEYWORDS_EN;
+          label = "키워드 검색 (영어·한글)";
+          hint = "원문, 해석, 상황 태그에서 어울리는 문구를 고릅니다";
+          placeholder = "예: rain, quiet, 기억, 새벽 (비워두면 자유 생성)";
+        } else if (state.mode === "mixed") {
+          label = "선택 키워드 조합";
+          hint = "세 언어 모드에 맞춰 조합·검색합니다";
+        }
+
+        $("#keywordLabel").textContent = label;
+        $("#keywordHint").textContent = hint;
+        $("#keywordInput").placeholder = placeholder;
+        $("#suggestionChips").innerHTML = list.map((kw) => `
+          <button type="button" class="chip suggestion" data-suggest="${escapeHtml(kw)}">#${escapeHtml(kw)}</button>
+        `).join("");
+      }
+
+      function updateModeVisibility() {
+        $("#koControls").classList.toggle("hidden", state.mode !== "ko");
+        $("#hanjaControls").classList.toggle("hidden", state.mode !== "hanja");
+        $("#enControls").classList.toggle("hidden", state.mode !== "en");
+        $("#mixedControls").classList.toggle("hidden", state.mode !== "mixed");
+
+        const showLength = state.mode === "ko";
+        $("#lengthGroup").classList.toggle("hidden", !showLength);
+        $("#lengthBatchGrid").className = showLength ? "control-grid-2" : "control-grid-1";
+
+        renderKeywordSuggestions();
+      }
+
+      function renderSelectors() {
+        $("#categoryChips").innerHTML = CATEGORIES.map((c) => `
+          <button type="button" class="chip ${c.id === state.category ? "active" : ""}" data-cat="${c.id}">
+            ${escapeHtml(c.label)}
+          </button>
+        `).join("");
+
+        $("#toneChips").innerHTML = TONES.map((t) => `
+          <button type="button" class="chip tone ${t.id === state.tone ? "active" : ""}" data-tone="${t.id}">
+            ${escapeHtml(t.label)}
+          </button>
+        `).join("");
+
+        $("#hanjaThemeChips").innerHTML = HANJA_THEMES.map((t) => `
+          <button type="button" class="chip ${t.id === state.hanjaTheme ? "active" : ""}" data-hanja-theme="${t.id}">
+            ${escapeHtml(t.label)}
+          </button>
+        `).join("");
+
+        $("#enCategoryChips").innerHTML = EN_CATEGORIES.map((c) => `
+          <button type="button" class="chip ${c.id === state.enCategory ? "active" : ""}" data-en-cat="${c.id}">
+            ${escapeHtml(c.label)}
+          </button>
+        `).join("");
+
+        // Archive filter chips by language
+        const filterOptions = [
+          { id: "all", label: "전체" },
+          { id: "ko", label: "한국어" },
+          { id: "hanja", label: "한자" },
+          { id: "en", label: "영어" }
+        ];
+        $("#archiveFilterChips").innerHTML = filterOptions.map((c) => `
+          <button type="button" class="chip ${c.id === state.archiveFilter ? "active" : ""}" data-archive-filter="${c.id}">
+            ${escapeHtml(c.label)}
+          </button>
+        `).join("");
+
+        // Card themes
+        $("#cardThemeGrid").innerHTML = CARD_THEMES.map((t) => `
+          <button type="button" class="theme-swatch ${t.id === state.card.theme ? "active" : ""}" data-card-theme="${t.id}">
+            <span class="swatch-box" style="background: linear-gradient(145deg, ${t.bgTop}, ${t.bgBottom});"></span>
+            <span>${escapeHtml(t.name)}</span>
+          </button>
+        `).join("");
+
+        syncCustomCategoryOptions();
+        updateModeVisibility();
+      }
+
+      function syncCustomCategoryOptions() {
+        const lang = $("#customLangSelect").value;
+        const catSelect = $("#customCategorySelect");
+        const extra = $("#customExtraFields");
+        const subInput = $("#customSubInput");
+        const detailInput = $("#customDetailInput");
+
+        if (lang === "hanja") {
+          catSelect.innerHTML = HANJA_THEMES.filter((t) => t.id !== "all").map(
+            (t) => `<option value="${t.id}">${escapeHtml(t.label)}</option>`
+          ).join("");
+          extra.classList.remove("hidden");
+          subInput.placeholder = "한글 독음 (예: 춘래불사춘)";
+          detailInput.placeholder = "뜻풀이 (선택)";
+        } else if (lang === "en") {
+          catSelect.innerHTML = EN_CATEGORIES.filter((c) => c.id !== "all").map(
+            (c) => `<option value="${c.id}">${escapeHtml(c.label)}</option>`
+          ).join("");
+          extra.classList.remove("hidden");
+          subInput.placeholder = "자연스러운 한국어 해석";
+          detailInput.placeholder = "상황 태그 (선택)";
+        } else {
+          catSelect.innerHTML = CATEGORIES.map(
+            (c) => `<option value="${c.id}">${escapeHtml(c.label)}</option>`
+          ).join("");
+          extra.classList.add("hidden");
+          subInput.value = "";
+          detailInput.value = "";
+        }
+      }
+
+      function createPhraseCardHtml(item, idx, options = {}) {
+        const saved = isSaved(item.text);
+        const isArchive = Boolean(options.isArchive);
+        const lang = item.lang || "ko";
+        const delay = Math.min(idx * 65, 320);
+
+        const langTagClass = lang === "hanja" ? "accent" : lang === "en" ? "indigo" : "";
+        let tagsHtml = `<span class="tag ${langTagClass}">${escapeHtml(getLangLabel(lang))}</span>`;
+        tagsHtml += `<span class="tag">${escapeHtml(getCategoryLabel(lang, item.cat))}</span>`;
+        if (lang === "ko" && item.tone) {
+          tagsHtml += `<span class="tag">${escapeHtml(getToneLabel(item.tone))}</span>`;
+        }
+        if (lang === "en" && item.tag) {
+          tagsHtml += `<span class="tag">${escapeHtml(item.tag)}</span>`;
+        }
+        if (item.keyword) {
+          tagsHtml += `<span class="tag accent">#${escapeHtml(item.keyword)}</span>`;
+        }
+        if (item.custom) {
+          tagsHtml += `<span class="tag sage">직접 기록</span>`;
+        }
+
+        let bodyHtml = "";
+        if (lang === "hanja") {
+          bodyHtml = `
+            <p class="phrase-text hanja-main">${escapeHtml(item.text)}</p>
+            ${item.reading ? `<p class="phrase-reading">${escapeHtml(item.reading)}</p>` : ""}
+            ${item.meaning ? `<p class="phrase-meaning">${escapeHtml(item.meaning)}</p>` : ""}
+            ${item.usage ? `<p class="phrase-usage">${escapeHtml(item.usage)}</p>` : ""}
+          `;
+        } else if (lang === "en") {
+          bodyHtml = `
+            <p class="phrase-text en-main">${escapeHtml(item.text)}</p>
+            ${item.translation ? `<p class="phrase-translation">${escapeHtml(item.translation)}</p>` : ""}
+          `;
+        } else {
+          bodyHtml = `<p class="phrase-text">${escapeHtml(item.text)}</p>`;
+        }
+
+        return `
+          <article class="phrase-card ${saved ? "is-saved" : ""}" data-lang="${escapeHtml(lang)}" style="animation-delay: ${delay}ms;" data-id="${escapeHtml(item.id)}">
+            <div class="phrase-tags">${tagsHtml}</div>
+            ${bodyHtml}
+            ${item.author ? `<p class="phrase-author">— ${escapeHtml(item.author)}</p>` : ""}
+            <div class="phrase-footer">
+              <div class="phrase-actions">
+                <button type="button" class="ghost-btn" data-action="copy" data-id="${escapeHtml(item.id)}">
+                  <svg class="ico" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  복사
+                </button>
+                ${
+                  isArchive
+                    ? `
+                      <button type="button" class="ghost-btn" data-action="card" data-id="${escapeHtml(item.id)}">
+                        <svg class="ico" viewBox="0 0 24 24">
+                          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                          <path d="m21 15-5-5L5 21"></path>
+                        </svg>
+                        카드 만들기
+                      </button>
+                      <button type="button" class="ghost-btn danger" data-action="delete" data-id="${escapeHtml(item.id)}">
+                        <svg class="ico" viewBox="0 0 24 24">
+                          <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        삭제
+                      </button>
+                    `
+                    : `
+                      <button type="button" class="ghost-btn ${saved ? "active" : ""}" data-action="save" data-id="${escapeHtml(item.id)}">
+                        <svg class="ico ${saved ? "ico-fill" : ""}" viewBox="0 0 24 24">
+                          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        ${saved ? "보관됨" : "보관"}
+                      </button>
+                      <button type="button" class="ghost-btn" data-action="card" data-id="${escapeHtml(item.id)}">
+                        <svg class="ico" viewBox="0 0 24 24">
+                          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                          <path d="m21 15-5-5L5 21"></path>
+                        </svg>
+                        카드 만들기
+                      </button>
+                    `
+                }
+              </div>
+              <span class="phrase-date">${isArchive ? formatDate(item.createdAt) : ""}</span>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderResults() {
+        const metaParts = [];
+        if (state.mode === "ko") {
+          metaParts.push("한국어", getCategoryLabel("ko", state.category), state.tone === "all" ? "전체 결" : getToneLabel(state.tone), state.length === "short" ? "한 줄" : "두세 문장");
+        } else if (state.mode === "hanja") {
+          metaParts.push("한자·사자성어", getCategoryLabel("hanja", state.hanjaTheme));
+        } else if (state.mode === "en") {
+          metaParts.push("영어", getCategoryLabel("en", state.enCategory));
+        } else {
+          metaParts.push("전체 섞어 뽑기");
+        }
+        if (state.keyword.trim()) metaParts.push(`#${state.keyword.trim()}`);
+        $("#resultsMeta").textContent = metaParts.join(" · ");
+
+        const list = $("#resultsList");
+        if (!state.currentResults.length) {
+          list.innerHTML = `<div class="empty-state"><p>위에서 조건을 고른 뒤 ‘문구 뽑기’를 눌러 보세요.</p></div>`;
+          return;
+        }
+        list.innerHTML = state.currentResults.map((item, i) => createPhraseCardHtml(item, i)).join("");
+      }
+
+      function getFilteredArchive() {
+        const q = state.archiveSearch.trim().toLowerCase();
+        return state.archive.filter((item) => {
+          const lang = item.lang || "ko";
+          if (state.archiveFilter !== "all" && lang !== state.archiveFilter) return false;
+          if (!q) return true;
+          return (
+            item.text.toLowerCase().includes(q) ||
+            (item.reading && item.reading.toLowerCase().includes(q)) ||
+            (item.meaning && item.meaning.toLowerCase().includes(q)) ||
+            (item.usage && item.usage.toLowerCase().includes(q)) ||
+            (item.translation && item.translation.toLowerCase().includes(q)) ||
+            (item.tag && item.tag.toLowerCase().includes(q)) ||
+            (item.keyword && item.keyword.toLowerCase().includes(q)) ||
+            (item.author && item.author.toLowerCase().includes(q)) ||
+            getCategoryLabel(lang, item.cat).toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderArchive() {
+        const filtered = getFilteredArchive();
+        const list = $("#archiveList");
+
+        if (!state.archive.length) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <svg class="ico ico-lg" style="width:28px;height:28px;opacity:0.55;" viewBox="0 0 24 24">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <p>아직 보관된 문구가 없습니다.<br>마음에 드는 문장에 책갈피를 꽂거나 직접 추가해 보세요.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty-state"><p>조건에 맞는 문구를 찾지 못했습니다.</p></div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map((item, i) => createPhraseCardHtml(item, i, { isArchive: true })).join("");
+      }
+
+      function updateArchiveBadge() {
+        $("#archiveCountBadge").textContent = String(state.archive.length);
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        $$(".nav-tab").forEach((btn) => {
+          const isActive = btn.dataset.tab === tab;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        });
+        $("#view-generator").classList.toggle("active", tab === "generator");
+        $("#view-archive").classList.toggle("active", tab === "archive");
+        if (tab === "archive") renderArchive();
+      }
+
+      /* -----------------------------
+         Export Helpers
+      ------------------------------ */
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportArchiveTxt() {
+        const items = getFilteredArchive();
+        if (!items.length) {
+          showToast("내보낼 문구가 없습니다.");
+          return;
+        }
+        const lines = items.map((it, idx) => {
+          const lang = it.lang || "ko";
+          const meta = `[${idx + 1}] ${getLangLabel(lang)} · ${getCategoryLabel(lang, it.cat)}` + (it.keyword ? ` · #${it.keyword}` : "");
+          return `${meta}\n${formatCopyPayload(it)}`;
+        });
+        const output = `문구 공방 보관함 (${formatDate(Date.now())})\n총 ${items.length}개\n\n` + lines.join("\n\n---\n\n") + "\n";
+        downloadFile(output, `문구공방_보관함_${formatDate(Date.now()).replace(/\./g, "")}.txt`, "text/plain;charset=utf-8");
+        showToast("TXT 파일로 저장했습니다.");
+      }
+
+      function exportArchiveJson() {
+        const items = getFilteredArchive();
+        if (!items.length) {
+          showToast("내보낼 문구가 없습니다.");
+          return;
+        }
+        const payload = {
+          app: "문구 공방",
+          exportedAt: new Date().toISOString(),
+          count: items.length,
+          items
+        };
+        downloadFile(JSON.stringify(payload, null, 2), `문구공방_보관함_${formatDate(Date.now()).replace(/\./g, "")}.json`, "application/json;charset=utf-8");
+        showToast("JSON 파일로 저장했습니다.");
+      }
+
+      /* -----------------------------
+         HTML5 Canvas Quote Card Studio
+      ------------------------------ */
+      function wrapText(ctx, text, maxWidth) {
+        const paragraphs = text.split("\n");
+        const lines = [];
+
+        paragraphs.forEach((para) => {
+          const trimmed = para.trim();
+          if (!trimmed) {
+            lines.push("");
+            return;
+          }
+          const words = trimmed.split(" ");
+          let current = "";
+
+          words.forEach((word) => {
+            const candidate = current ? current + " " + word : word;
+            if (ctx.measureText(candidate).width <= maxWidth) {
+              current = candidate;
+            } else {
+              if (current) lines.push(current);
+              if (ctx.measureText(word).width > maxWidth) {
+                let chunk = "";
+                for (const ch of word) {
+                  if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
+                    lines.push(chunk);
+                    chunk = ch;
+                  } else {
+                    chunk += ch;
+                  }
+                }
+                current = chunk;
+              } else {
+                current = word;
+              }
+            }
+          });
+          if (current) lines.push(current);
+        });
+
+        return lines;
+      }
+
+      function renderQuoteCard() {
+        const canvas = $("#quoteCanvas");
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width;
+        const H = canvas.height;
+        const theme = CARD_THEMES.find((t) => t.id === state.card.theme) || CARD_THEMES[0];
+        const phrase = state.card.phrase;
+        if (!phrase) return;
+        const lang = phrase.lang || "ko";
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, theme.bgTop);
+        grad.addColorStop(1, theme.bgBottom);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Deterministic subtle paper grain
+        let seed = 42;
+        const rand = () => {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        };
+        ctx.fillStyle = theme.grain;
+        for (let i = 0; i < 1600; i++) {
+          const x = rand() * W;
+          const y = rand() * H;
+          const s = rand() * 2.2 + 0.5;
+          ctx.fillRect(x, y, s, s);
+        }
+
+        if (theme.stars) {
+          for (let i = 0; i < 42; i++) {
+            const x = rand() * W;
+            const y = rand() * (H * 0.72);
+            const r = rand() * 1.9 + 0.6;
+            ctx.fillStyle = `rgba(242, 239, 232, ${(rand() * 0.5 + 0.15).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Fine editorial frame
+        const pad = 64;
+        ctx.strokeStyle = theme.frame;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+
+        const serifFamily = '"AppleMyungjo", "Batang", "Nanum Myeongjo", Georgia, serif';
+        const sansFamily = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+        const mainFontFamily = state.card.font === "serif" ? serifFamily : sansFamily;
+
+        const align = state.card.align;
+        const textX = align === "left" ? 132 : align === "right" ? W - 132 : W / 2;
+        ctx.textAlign = align;
+
+        // Top label
+        const label = lang === "hanja"
+          ? `漢 · ${getCategoryLabel("hanja", phrase.cat)}`
+          : lang === "en"
+            ? (phrase.tag || getCategoryLabel("en", phrase.cat))
+            : getCategoryLabel("ko", phrase.cat);
+
+        ctx.fillStyle = theme.accent;
+        ctx.font = `600 24px ${sansFamily}`;
+        ctx.fillText(label, textX, 148);
+
+        // Divider bar
+        const barW = 46;
+        const barX = align === "left" ? 132 : align === "right" ? W - 132 - barW : (W - barW) / 2;
+        ctx.fillRect(barX, 174, barW, 3);
+
+        const maxWidth = W - 264;
+        const author = state.card.author.trim();
+
+        if (lang === "hanja") {
+          // Prominent Hanja headline + reading + meaning
+          const hanjaSize = phrase.text.length <= 4 ? 104 : phrase.text.length <= 6 ? 84 : 68;
+          ctx.fillStyle = theme.ink;
+          ctx.font = `600 ${hanjaSize}px ${mainFontFamily}`;
+          const hLines = wrapText(ctx, phrase.text, maxWidth);
+          const hLineHeight = Math.round(hanjaSize * 1.32);
+
+          let subHeight = 0;
+          if (phrase.reading) subHeight += 64;
+          ctx.font = `400 32px ${sansFamily}`;
+          const mLines = phrase.meaning ? wrapText(ctx, phrase.meaning, maxWidth) : [];
+          const mLineHeight = 52;
+          if (mLines.length) subHeight += 28 + mLines.length * mLineHeight;
+          if (author) subHeight += 62;
+
+          const totalH = hLines.length * hLineHeight + subHeight;
+          let y = (H - totalH) / 2 + hanjaSize * 0.45;
+
+          ctx.fillStyle = theme.ink;
+          ctx.font = `600 ${hanjaSize}px ${mainFontFamily}`;
+          hLines.forEach((ln) => {
+            ctx.fillText(ln, textX, y);
+            y += hLineHeight;
+          });
+
+          if (phrase.reading) {
+            y += 10;
+            ctx.fillStyle = theme.accent;
+            ctx.font = `600 34px ${mainFontFamily}`;
+            ctx.fillText(phrase.reading, textX, y);
+            y += 54;
+          }
+
+          if (mLines.length) {
+            y += 16;
+            ctx.fillStyle = theme.muted;
+            ctx.font = `400 31px ${mainFontFamily}`;
+            mLines.forEach((ln) => {
+              ctx.fillText(ln, textX, y);
+              y += mLineHeight;
+            });
+          }
+
+          if (author) {
+            y += 28;
+            ctx.fillStyle = theme.muted;
+            ctx.font = `400 26px ${sansFamily}`;
+            ctx.fillText(`— ${author}`, textX, y);
+          }
+        } else if (lang === "en") {
+          // Prominent English quote + Korean translation subtitle
+          const enFamily = state.card.font === "serif" ? 'Georgia, "Times New Roman", serif' : sansFamily;
+          let fontSize = phrase.text.length > 90 ? 38 : phrase.text.length > 55 ? 44 : 52;
+          let enLines = [];
+          let enLH = 0;
+
+          while (fontSize >= 28) {
+            ctx.font = `400 ${fontSize}px ${enFamily}`;
+            enLines = wrapText(ctx, phrase.text, maxWidth);
+            enLH = Math.round(fontSize * 1.46);
+            if (enLines.length * enLH <= 380) break;
+            fontSize -= 2;
+          }
+
+          const trFont = `400 29px ${mainFontFamily}`;
+          ctx.font = trFont;
+          const trLines = phrase.translation ? wrapText(ctx, phrase.translation, maxWidth) : [];
+          const trLH = 48;
+
+          let totalH = enLines.length * enLH;
+          if (trLines.length) totalH += 44 + trLines.length * trLH;
+          if (author) totalH += 62;
+
+          let y = (H - totalH) / 2 + fontSize * 0.4;
+
+          ctx.fillStyle = theme.ink;
+          ctx.font = `400 ${fontSize}px ${enFamily}`;
+          enLines.forEach((ln) => {
+            ctx.fillText(ln, textX, y);
+            y += enLH;
+          });
+
+          if (trLines.length) {
+            y += 32;
+            ctx.fillStyle = theme.muted;
+            ctx.font = trFont;
+            trLines.forEach((ln) => {
+              ctx.fillText(ln, textX, y);
+              y += trLH;
+            });
+          }
+
+          if (author) {
+            y += 30;
+            ctx.fillStyle = theme.muted;
+            ctx.font = `400 25px ${sansFamily}`;
+            ctx.fillText(`— ${author}`, textX, y);
+          }
+        } else {
+          // Korean quote card
+          let fontSize = phrase.text.length > 75 ? 40 : phrase.text.length > 42 ? 46 : 54;
+          let lines = [];
+          let lineHeight = 0;
+
+          while (fontSize >= 28) {
+            ctx.font = `500 ${fontSize}px ${mainFontFamily}`;
+            lines = wrapText(ctx, phrase.text, maxWidth);
+            lineHeight = Math.round(fontSize * 1.72);
+            if (lines.length * lineHeight <= 560) break;
+            fontSize -= 2;
+          }
+
+          const totalHeight = lines.length * lineHeight;
+          let startY = (H - totalHeight) / 2 + fontSize * 0.35;
+          if (author) startY -= 16;
+
+          ctx.fillStyle = theme.ink;
+          lines.forEach((line, idx) => {
+            ctx.fillText(line, textX, startY + idx * lineHeight);
+          });
+
+          if (author) {
+            ctx.fillStyle = theme.muted;
+            ctx.font = `400 28px ${mainFontFamily}`;
+            ctx.fillText(`— ${author}`, textX, startY + totalHeight + 34);
+          }
+        }
+
+        // Bottom signature stamp
+        ctx.textAlign = "center";
+        ctx.fillStyle = theme.muted;
+        ctx.font = `400 22px ${sansFamily}`;
+        ctx.fillText("문구 공방", W / 2, H - 108);
+      }
+
+      function openCardModal(phrase) {
+        state.card.phrase = phrase;
+        state.card.author = phrase.author || "";
+        $("#cardAuthorInput").value = state.card.author;
+        $("#cardModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderQuoteCard();
+      }
+
+      function closeCardModal() {
+        $("#cardModal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function downloadCardPng() {
+        renderQuoteCard();
+        const canvas = $("#quoteCanvas");
+        try {
+          const url = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `문구공방_카드_${formatDate(Date.now()).replace(/\./g, "")}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("문구 카드 PNG를 저장했습니다.");
+        } catch {
+          showToast("이미지 저장에 실패했습니다.");
+        }
+      }
+
+      /* -----------------------------
+         Event Wiring
+      ------------------------------ */
+      function bindEvents() {
+        $$(".nav-tab").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        $("#themeToggleBtn").addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme") || "light";
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+
+        // Language mode switcher
+        $("#modeSwitcher").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-mode]");
+          if (!btn) return;
+          state.mode = btn.dataset.mode;
+          $$("#modeSwitcher .mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          updateModeVisibility();
+          generatePhrases();
+        });
+
+        // KO category & tone
+        $("#categoryChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-cat]");
+          if (!btn) return;
+          state.category = btn.dataset.cat;
+          $$("#categoryChips .chip").forEach((c) => c.classList.toggle("active", c === btn));
+          generatePhrases();
+        });
+
+        $("#toneChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-tone]");
+          if (!btn) return;
+          state.tone = btn.dataset.tone;
+          $$("#toneChips .chip").forEach((c) => c.classList.toggle("active", c === btn));
+          generatePhrases();
+        });
+
+        // Hanja theme chips
+        $("#hanjaThemeChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-hanja-theme]");
+          if (!btn) return;
+          state.hanjaTheme = btn.dataset.hanjaTheme;
+          $$("#hanjaThemeChips .chip").forEach((c) => c.classList.toggle("active", c === btn));
+          generatePhrases();
+        });
+
+        // English category chips
+        $("#enCategoryChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-en-cat]");
+          if (!btn) return;
+          state.enCategory = btn.dataset.enCat;
+          $$("#enCategoryChips .chip").forEach((c) => c.classList.toggle("active", c === btn));
+          generatePhrases();
+        });
+
+        // Length toggle
+        $$("[data-length]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.length = btn.dataset.length;
+            $$("[data-length]").forEach((b) => b.classList.toggle("active", b === btn));
+            generatePhrases();
+          });
+        });
+
+        // Batch count toggle
+        $$("[data-count]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.batchCount = Number(btn.dataset.count);
+            $$("[data-count]").forEach((b) => b.classList.toggle("active", b === btn));
+            generatePhrases();
+          });
+        });
+
+        // Keyword input & suggestions
+        const kwInput = $("#keywordInput");
+        kwInput.addEventListener("input", () => {
+          state.keyword = kwInput.value;
+        });
+        kwInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            state.keyword = kwInput.value;
+            generatePhrases();
+          }
+        });
+
+        $("#clearKeywordBtn").addEventListener("click", () => {
+          kwInput.value = "";
+          state.keyword = "";
+          kwInput.focus();
+        });
+
+        $("#suggestionChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-suggest]");
+          if (!btn) return;
+          const kw = btn.dataset.suggest;
+          kwInput.value = kw;
+          state.keyword = kw;
+          generatePhrases();
+        });
+
+        $("#generateBtn").addEventListener("click", generatePhrases);
+
+        $("#copyAllBtn").addEventListener("click", () => {
+          if (!state.currentResults.length) {
+            showToast("복사할 문구가 없습니다.");
+            return;
+          }
+          const combined = state.currentResults.map(formatCopyPayload).join("\n\n---\n\n");
+          copyText(combined, `문구 ${state.currentResults.length}개를 모두 복사했습니다.`);
+        });
+
+        $("#openCustomFromGenBtn").addEventListener("click", () => {
+          switchTab("archive");
+          const targetLang = state.mode === "mixed" ? "ko" : state.mode;
+          $("#customLangSelect").value = targetLang;
+          syncCustomCategoryOptions();
+          $("#customPhraseForm").classList.add("open");
+          setTimeout(() => $("#customTextInput").focus(), 100);
+        });
+
+        // Result list actions
+        $("#resultsList").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const id = btn.dataset.id;
+          const item = state.currentResults.find((p) => p.id === id);
+          if (!item) return;
+
+          if (btn.dataset.action === "copy") {
+            copyText(formatCopyPayload(item));
+          } else if (btn.dataset.action === "save") {
+            toggleFavorite(item);
+          } else if (btn.dataset.action === "card") {
+            openCardModal(item);
+          }
+        });
+
+        // Archive search & language filter
+        $("#archiveSearchInput").addEventListener("input", (e) => {
+          state.archiveSearch = e.target.value;
+          renderArchive();
+        });
+
+        $("#archiveFilterChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-archive-filter]");
+          if (!btn) return;
+          state.archiveFilter = btn.dataset.archiveFilter;
+          $$("#archiveFilterChips .chip").forEach((c) => c.classList.toggle("active", c === btn));
+          renderArchive();
+        });
+
+        // Archive list actions
+        $("#archiveList").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const id = btn.dataset.id;
+          const idx = state.archive.findIndex((p) => p.id === id);
+          if (idx < 0) return;
+          const item = state.archive[idx];
+
+          if (btn.dataset.action === "copy") {
+            copyText(formatCopyPayload(item));
+          } else if (btn.dataset.action === "card") {
+            openCardModal(item);
+          } else if (btn.dataset.action === "delete") {
+            state.archive.splice(idx, 1);
+            saveArchive();
+            renderArchive();
+            renderResults();
+            showToast("보관함에서 삭제했습니다.");
+          }
+        });
+
+        // Custom phrase drawer
+        $("#customLangSelect").addEventListener("change", syncCustomCategoryOptions);
+
+        $("#toggleCustomFormBtn").addEventListener("click", () => {
+          const form = $("#customPhraseForm");
+          form.classList.toggle("open");
+          if (form.classList.contains("open")) {
+            $("#customTextInput").focus();
+          }
+        });
+
+        $("#cancelCustomBtn").addEventListener("click", () => {
+          $("#customPhraseForm").classList.remove("open");
+        });
+
+        $("#customPhraseForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = $("#customTextInput").value.trim();
+          if (!text) {
+            showToast("문구를 입력해 주세요.");
+            return;
+          }
+          const lang = $("#customLangSelect").value;
+          const cat = $("#customCategorySelect").value;
+          const author = $("#customAuthorInput").value.trim();
+          const sub = $("#customSubInput").value.trim();
+          const detail = $("#customDetailInput").value.trim();
+
+          const entry = {
+            id: makeId(),
+            lang,
+            text,
+            reading: lang === "hanja" ? sub : "",
+            meaning: lang === "hanja" ? detail : "",
+            usage: "",
+            translation: lang === "en" ? sub : "",
+            tag: lang === "en" ? detail : "",
+            cat,
+            tone: lang === "hanja" ? "classic" : lang === "en" ? "poetic" : "calm",
+            len: text.length > 55 || text.includes("\n") ? "medium" : "short",
+            keyword: "",
+            author,
+            custom: true,
+            createdAt: Date.now()
+          };
+
+          state.archive.unshift(entry);
+          saveArchive();
+          $("#customTextInput").value = "";
+          $("#customAuthorInput").value = "";
+          $("#customSubInput").value = "";
+          $("#customDetailInput").value = "";
+          $("#customPhraseForm").classList.remove("open");
+          renderArchive();
+          showToast("내 문구를 보관함에 담았습니다.");
+        });
+
+        // Exports
+        $("#exportTxtBtn").addEventListener("click", exportArchiveTxt);
+        $("#exportJsonBtn").addEventListener("click", exportArchiveJson);
+
+        // Card modal events
+        $("#closeCardModalBtn").addEventListener("click", closeCardModal);
+        $("#cancelCardBtn").addEventListener("click", closeCardModal);
+        $("#cardModal").addEventListener("click", (e) => {
+          if (e.target === $("#cardModal")) closeCardModal();
+        });
+
+        $("#cardThemeGrid").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-card-theme]");
+          if (!btn) return;
+          state.card.theme = btn.dataset.cardTheme;
+          $$("#cardThemeGrid .theme-swatch").forEach((b) => b.classList.toggle("active", b === btn));
+          renderQuoteCard();
+        });
+
+        $$("[data-card-font]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.card.font = btn.dataset.cardFont;
+            $$("[data-card-font]").forEach((b) => b.classList.toggle("active", b === btn));
+            renderQuoteCard();
+          });
+        });
+
+        $$("[data-card-align]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.card.align = btn.dataset.cardAlign;
+            $$("[data-card-align]").forEach((b) => b.classList.toggle("active", b === btn));
+            renderQuoteCard();
+          });
+        });
+
+        $("#cardAuthorInput").addEventListener("input", (e) => {
+          state.card.author = e.target.value;
+          renderQuoteCard();
+        });
+
+        $("#downloadCardBtn").addEventListener("click", downloadCardPng);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && $("#cardModal").classList.contains("open")) {
+            closeCardModal();
+          }
+        });
+      }
+
+      /* -----------------------------
+         Init
+      ------------------------------ */
+      function init() {
+        applyTheme(loadTheme());
+        state.archive = loadArchive();
+        updateArchiveBadge();
+        renderSelectors();
+        bindEvents();
+        generatePhrases();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
